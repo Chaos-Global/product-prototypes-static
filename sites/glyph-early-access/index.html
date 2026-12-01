@@ -67,6 +67,9 @@
   --type-idea-bg: #e5ecf4;      --type-idea-fg: #2857af;      --type-idea-dot: #2857af;
   --type-questions-bg: #ebf8ff; --type-questions-fg: #0870a8; --type-questions-dot: #5ac7f7;
   --brand-red: #e1161c;
+  /* Eris preset colours (light) used on the Roadmap */
+  --preset-blue-strong: #2857af; --preset-teal-strong: #12988b; --preset-purple: #a78dd4; --preset-purple-strong: #714ab5;
+  --preset-plum-light: #f5ebf3; --preset-plum-strong: #9e3988;
   --elevation-02: 0 6px 50px rgba(28, 28, 28, 0.10);
   --elevation-alt-02: 0 4px 12px rgba(28, 28, 28, 0.10);
   --focus-ring: 0 0 0 3px rgba(8, 112, 168, 0.22);
@@ -78,6 +81,8 @@
   --tabs-h: 48px;
 }
 :root[data-theme="dark"] {
+  --preset-blue-strong: #b2c5de; --preset-teal-strong: #b6dfdc; --preset-purple: #401967; --preset-purple-strong: #efecf4;
+  --preset-plum-light: #9e3988; --preset-plum-strong: #f5ebf3;
   color-scheme: dark;
   --background-primary: #1c1c1c;
   --background-secondary: #272727;
@@ -616,7 +621,9 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 720px; }
 /* ---------- First-time setup wizard (after sign-up, before the workspace) ---------- */
 .subtabs { margin-bottom: calc(var(--spacing-8) * -1); }
 .wizard { max-width: 880px; width: 100%; margin: 0 auto; display: grid; gap: var(--spacing-24); }
-.wz-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-8); }
+.wz-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-8); }
+.wz-txt { display: grid; gap: 0; min-width: 0; }
+.wz-time { font-size: 12px; line-height: 16px; font-weight: 400; color: var(--foreground-moderate); }
 .wz-st { display: flex; gap: 10px; align-items: center; padding: var(--spacing-8) var(--spacing-12); min-height: 48px; border: 1px solid var(--border-static-secondary); border-radius: var(--radius-6); background: var(--background-secondary); color: var(--foreground-moderate); text-align: left; cursor: pointer; font-size: 14px; line-height: 20px; font-weight: 600; transition: border-color .15s ease-out, color .15s ease-out; }
 .wz-st:hover:not(:disabled) { border-color: var(--border-static-primary); color: var(--foreground-strong); }
 .wz-st:disabled { cursor: default; background: transparent; }
@@ -625,13 +632,96 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 720px; }
 .wz-n svg { width: 14px; height: 14px; }
 .wz-st.done .wz-n { background: var(--status-success-semi); border-color: var(--status-success-semi); color: #ffffff; }
 .wz-st[aria-current="step"] .wz-n { background: var(--background-action-default); border-color: var(--background-action-default); color: var(--foreground-on-colour); }
+/* ---------- Overview: profile completeness ---------- */
+.pc { display: grid; gap: var(--spacing-16); }
+.pc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--spacing-16); flex-wrap: wrap; }
+.pc-top > div { display: grid; gap: var(--spacing-4); min-width: 0; flex: 1 1 320px; }
+.pc-bar { height: 8px; border-radius: var(--radius-4); background: var(--background-hover-mild); overflow: hidden; }
+.pc-bar span { display: block; height: 100%; border-radius: var(--radius-4); background: var(--button-primary); transition: width .3s ease-out; }
+.pc-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--spacing-8) var(--spacing-24); font-size: 12px; line-height: 16px; }
+.pc-list li { display: inline-flex; gap: 6px; align-items: center; color: var(--foreground-moderate); }
+.pc-list li.done { color: var(--foreground-strong); }
+.pc-dot { width: 16px; height: 16px; border-radius: 50%; flex: none; border: 1.5px solid var(--foreground-weak); display: grid; place-items: center; }
+.pc-dot svg { width: 10px; height: 10px; }
+.pc-list li.done .pc-dot { background: var(--status-success-semi); border-color: var(--status-success-semi); color: #ffffff; }
+.pc-list .linkish { font-weight: 400; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* ---------- Roadmap ---------- */
+.rm-hint { font-size: 12px; line-height: 16px; color: var(--foreground-moderate); padding-bottom: var(--spacing-4); }
+/* Two rows shared by all three columns (headings, then lists), so the first items line up across the board. */
+.rm-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; gap: var(--spacing-8) var(--spacing-16); }
+.rm-col { display: grid; grid-template-rows: subgrid; grid-row: span 2; min-width: 0; }
+.rm-col-body { display: grid; gap: var(--spacing-8); align-content: start; min-width: 0; }
+.rm-col-head { display: grid; gap: var(--spacing-4); align-content: start; padding: var(--spacing-12) var(--spacing-16); border-radius: var(--radius-8); background: var(--background-secondary); border: 1px solid var(--border-static-secondary); border-top: 3px solid var(--col-accent, var(--border-static-primary)); }
+.rm-col[data-col="jan"] { --col-accent: var(--preset-blue-strong); }
+.rm-col[data-col="mar"] { --col-accent: var(--preset-teal-strong); }
+.rm-col[data-col="later"] { --col-accent: var(--preset-purple); }
+:root[data-theme="dark"] .rm-col[data-col="later"] { --col-accent: var(--preset-purple-strong); }   /* preset-purple is too dark to see on dark cards */
+@media (min-width: 901px) { .rm-col-head { position: sticky; top: calc(var(--header-h) + var(--tabs-h) + 8px); z-index: 10; box-shadow: 0 -12px 0 0 var(--background-primary), 0 8px 0 0 var(--background-primary); } }
+.rm-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--spacing-8); counter-reset: rank; min-height: 8px; }
+.rm-row { counter-increment: rank; position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: var(--spacing-8); align-items: start; padding: var(--spacing-12) var(--spacing-8) var(--spacing-12) 0; background: var(--background-secondary); border: 1px solid var(--border-static-secondary); border-radius: var(--radius-8); }
+.rm-row.dragging { z-index: 12; border-color: var(--border-action-selected); box-shadow: var(--elevation-alt-02); }
+/* A participant's own suggestion: plum card, so it reads as theirs and not yet part of the plan */
+.rm-row.mine { background: var(--preset-plum-light); border: 1px solid var(--preset-plum-strong); }
+.rm-row.mine.dragging { background: var(--preset-plum-light); }
+.badge.rm-badge { background: var(--preset-plum-strong); color: var(--background-secondary); }
+.rm-row.mine .icon-btn.danger { color: var(--preset-plum-strong); }
+.rm-row.mine .rm-what { color: var(--foreground-default); }
+body.is-dragging { user-select: none; -webkit-user-select: none; cursor: grabbing; }
+.rm-handle { touch-action: none; cursor: grab; align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 2px 0 0 10px; border: 0; background: transparent; color: var(--foreground-subtle); border-radius: var(--radius-6); }
+.rm-handle:hover { color: var(--foreground-hover-secondary); }
+.rm-handle:focus-visible { box-shadow: inset 0 0 0 2px var(--border-action-selected); }
+.rm-handle svg { width: 16px; height: 16px; flex: none; }
+.rm-num { width: 16px; text-align: center; font-size: 11px; line-height: 14px; font-weight: 500; color: var(--foreground-subtle); }
+.rm-num::before { content: counter(rank); }
+.rm-main { display: grid; gap: 2px; min-width: 0; }
+.rm-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.rm-title h3 { overflow-wrap: anywhere; }
+.rm-what { font-size: 12px; line-height: 16px; color: var(--foreground-moderate); }
+.rm-note { margin-top: var(--spacing-8); }
+.rm-actions { display: flex; gap: 2px; align-items: flex-start; color: var(--foreground-subtle); }
+.rm-moved { font-size: 11px; line-height: 16px; color: var(--foreground-subtle); }
+.rm-note-btn { opacity: .35; transition: opacity .15s ease-out, background-color .15s ease-out, color .15s ease-out; }
+.rm-note-btn svg { width: 14px; height: 14px; }
+.rm-row:hover .rm-note-btn, .rm-note-btn:hover, .rm-note-btn:focus-visible { opacity: 1; }
+.rm-rec { font-weight: 400; color: var(--foreground-moderate); }
+.rm-label { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--foreground-strong); }
+.rm-add-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: var(--spacing-8); min-height: 40px; border: 1px dashed var(--border-static-primary); border-radius: var(--radius-8); background: transparent; color: var(--foreground-link); font-weight: 600; cursor: pointer; transition: background-color .15s ease-out, border-color .15s ease-out; }
+.rm-add-btn:hover { background: var(--background-action-hover-secondary); border-color: var(--border-action-selected); }
+.rm-add-btn svg { width: 16px; height: 16px; }
+.rm-add-form { padding: var(--spacing-16); border-style: dashed; border-color: var(--border-action-selected); }
+.rm-add-actions { display: flex; gap: var(--spacing-8); flex-wrap: wrap; }
+.rm-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-12); flex-wrap: wrap; font-size: 12px; line-height: 16px; color: var(--foreground-moderate); }
+@media (max-width: 900px) {
+  .rm-board { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: var(--spacing-24); }
+  .rm-col { grid-template-rows: none; grid-row: auto; gap: var(--spacing-8); }
+}
+/* ---------- Your workflow: last issue and task list ---------- */
+.ctx { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: var(--spacing-16) var(--spacing-24); align-items: start; padding: var(--spacing-16); border-radius: var(--radius-8); background: var(--background-quinary); }
+.b-group { display: grid; gap: var(--spacing-8); }
+.b-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--spacing-8); }
+.b-row { display: grid; gap: var(--spacing-12); padding: var(--spacing-12) var(--spacing-16); border-radius: var(--radius-8); border: 1px solid var(--border-static-secondary); }
+.b-row.on { background: var(--background-quinary); }
+.b-head { display: flex; align-items: flex-start; gap: var(--spacing-12); cursor: pointer; }
+.b-head input { width: 16px; height: 16px; margin: 2px 0 0; flex: none; accent-color: var(--button-primary); }
+.b-head .t { font-weight: 600; color: var(--foreground-strong); }
+.b-head .d { display: block; font-size: 12px; line-height: 16px; color: var(--foreground-moderate); font-weight: 400; }
+.b-fields { display: grid; grid-template-columns: minmax(0, 1.5fr) 150px auto auto; gap: var(--spacing-12) var(--spacing-24); align-items: start; padding-left: 28px; }
+.b-fields .q-label { font-size: 12px; line-height: 16px; color: var(--foreground-moderate); }
+.b-count { font-size: 12px; line-height: 16px; color: var(--foreground-moderate); }
+.add-task { display: flex; gap: var(--spacing-8); align-items: flex-end; flex-wrap: wrap; }
+.add-task .q { flex: 1 1 280px; max-width: 420px; }
+.add-task-btns { display: flex; gap: var(--spacing-8); }
+@media (max-width: 900px) { .ctx { grid-template-columns: minmax(0, 1fr); } .b-fields { grid-template-columns: minmax(0, 1fr); padding-left: 0; } }
 .wiz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-24); }
 .wiz-grid > .q, .wiz-grid > div { grid-column: 1 / -1; }
 .wiz-grid > .half { grid-column: auto; }
 .wiz-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-12); flex-wrap: wrap; }
 .req-mark { color: var(--foreground-subtle); font-weight: 400; }
 @media (max-width: 720px) {
-  .wz-steps { grid-template-columns: repeat(4, auto); justify-content: start; }
+  .wz-steps { grid-template-columns: repeat(2, auto); justify-content: start; }
+  .wz-st .wz-time { display: none; }
+  .wz-st[aria-current="step"] .wz-time { display: block; }
   .wz-st { justify-content: center; padding: var(--spacing-8); }
   .wz-st .t { display: none; }
   .wz-st[aria-current="step"] .t { display: inline; }
@@ -745,6 +835,7 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 720px; }
 </div>
 <footer class="app-footer" id="app-footer"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="rm-live" aria-live="polite" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"></div>
 
 <script>
 /* ==========================================================================
@@ -760,7 +851,7 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 720px; }
 
 /* ---------------------------------- Config -------------------------------- */
 var CONFIG = {
-  version: 'v1.3.2',
+  version: 'v1.3.9',
   programName: 'Glyph Early Access',
   programStart: null,                  // No start date yet. Weeks follow participant progress.
   interviewerUrl: 'https://app.heymarvin.com/interview/kLRcKtSR/',   // AI interviewer (opens in a new tab)
@@ -909,6 +1000,7 @@ function prepareState(data) {
   if (!st.draft.date) st.draft.date = todayISO();
   var oldCompare = { faster: 'better', slower: 'worse', unsure: 'na' };
   st.entries.concat([st.draft]).forEach(function (e) { if (oldCompare[e.speed]) e.speed = oldCompare[e.speed]; });
+  st.roadmap = rmClean(data && data.roadmap);
   return st;
 }
 function setSync(state) { ui.saveState = state; renderSaveState(); }
@@ -918,17 +1010,14 @@ window.addEventListener('online', function () { if (session) { retryDelay = 4000
 function uid() { return Math.random().toString(36).slice(2, 10); }
 function todayISO() { var d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
 function emptyDraft() { return { date: todayISO(), type: '', project: '', what: '', speed: '', estimate: '', link: '', driveLink: '', images: [] }; }
-function newStep(placeholder) { return { id: uid(), step: '', tools: '', time: '', mode: '', ai: '', placeholder: placeholder || '' }; }
 function defaultState(token) {
   var now = new Date().toISOString();
   return {
-    meta: { schemaVersion: 5, token: token, createdAt: now, updatedAt: now },
-    about: { name: '', company: '', role: '', roleOther: '', teamSize: '', teammates: '', projectTypeList: [], projectTypesOther: '', toolList: [], toolsOther: '', sharePref: [], sharePrefOther: '' },
-    workflow: {
-      hoursUnit: 'week', hoursPersonal: '', hoursTeam: '', docShare: null, stepsMode: 'list', stepsText: '',
-      steps: [newStep('e.g. Setting up sheets and views'), newStep('e.g. Annotating and dimensioning'), newStep('e.g. Revisions after client feedback')],
-      challenges: { mostTimeStep: '', mostTimeNote: '', frustratingStep: '', frustratingWhy: '', biggest: '', aiUse: '', aiToday: '', halfTime: '', success: '' }
-    },
+    meta: { schemaVersion: 6, token: token, createdAt: now, updatedAt: now },
+    about: { name: '', company: '', role: '', roleOther: '', teamSize: '', teammates: '' },
+    /* Your workflow: the last drawing set issued, and the production tasks the participant ticked */
+    workflow: { issue: { type: '', other: '', sheets: '' }, tasks: { on: {}, f: {}, custom: [] }, tasksNote: '' },
+    roadmap: rmBlank(),
     draft: emptyDraft(),
     entries: [],
     progress: { setupDone: {}, aiSession: false, onboardedAt: null, onboardStep: 0, onboardMax: 0 }
@@ -943,7 +1032,7 @@ function mergeState(base, data) {
   });
   return base;
 }
-/* Paths: "about.name", "workflow.steps#<id>.tools", "exit.compare.<stepId>.withGlyph" */
+/* Paths: "about.name", "workflow.tasks.f.<taskId>.tools", "entries#<id>.images#<fileId>.caption" */
 function stepInto(cur, seg) {
   if (cur == null) return null;
   var i = seg.indexOf('#');
@@ -968,7 +1057,6 @@ function fmtH(v) { var n = num(v); return n == null ? '–' : (Math.round(n * 10
 function fmtDate(iso) { if (!iso) return ''; var d = new Date(iso + 'T00:00:00'); return isNaN(d) ? iso : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
 function fmtDateLong(iso) { if (!iso) return ''; var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
 function typeById(id) { return CONFIG.entryTypes.find(function (t) { return t.id === id; }) || { id: id, label: id }; }
-function namedSteps() { return appState.workflow.steps.filter(function (s) { return filled(s.step); }); }
 function safeUrl(u) { u = String(u || '').trim(); if (!u) return ''; if (!/^https?:\/\//i.test(u)) u = 'https://' + u; try { var p = new URL(u); return (p.protocol === 'http:' || p.protocol === 'https:') ? p.href : ''; } catch (e) { return ''; } }
 function shortUrl(u) { try { var p = new URL(u); return p.hostname.replace(/^www\./, '') + (p.pathname.length > 1 ? p.pathname.slice(0, 24) + (p.pathname.length > 24 ? '…' : '') : ''); } catch (e) { return u; } }
 function sortEntries(list) { return list.slice().sort(function (a, b) { return a.date === b.date ? (a.createdAt < b.createdAt ? 1 : -1) : (a.date < b.date ? 1 : -1); }); }
@@ -1041,14 +1129,6 @@ function rating(bind, lo, hi) {
   return '<div class="rating">' + group({ bind: bind, num: true, options: [1, 2, 3, 4, 5].map(function (n) { return { v: n, l: String(n) }; }), aria: 'Rating from 1 to 5' }) + '<div class="rating-ends"><span>' + esc(lo) + '</span><span>' + esc(hi) + '</span></div></div>';
 }
 
-/* -------------------------- Completion and weeks -------------------------- */
-function sectionFields(kind) {
-  var s = appState;
-  if (kind === 'about') { var a = s.about, w0 = s.workflow; return [a.name, a.role === 'other' ? a.roleOther : a.role, a.company, a.teamSize, a.teammates, a.projectTypeList.length ? 1 : a.projectTypesOther, a.toolList.length ? 1 : a.toolsOther, w0.hoursPersonal, w0.hoursTeam, w0.docShare]; }
-  if (kind === 'workflow') { var w = s.workflow, c = w.challenges; return [stepsGiven() ? 1 : '', c.mostTimeStep || c.mostTimeNote, c.frustratingStep || c.frustratingWhy, c.aiUse || c.aiToday, c.biggest, c.halfTime, c.success]; }
-  return [];
-}
-
 /* --------------------------------- Header --------------------------------- */
 function interviewerButton(cls) {
   if (CONFIG.interviewerUrl) return '<a class="' + cls + '" href="' + esc(CONFIG.interviewerUrl) + '" target="_blank" rel="noopener">' + icon('mic') + 'Talk to AI interviewer</a>';
@@ -1074,6 +1154,7 @@ function renderTabs() {
   bar.innerHTML = '<div class="tabs-inner"><div class="tabs-line" role="navigation" aria-label="Diary sections">' +
     tab('#overview', r === 'overview', 'Overview', 'Overview') +
     tab('#entries', r === 'entries', 'All entries', 'Entries', '<span class="count-pill tnum">' + appState.entries.length + '</span>') +
+    tab('#roadmap', r === 'roadmap', 'Roadmap', 'Roadmap') +
     tab('#profile', r === 'profile', 'Profile', 'Profile') + '</div></div>';
 }
 
@@ -1082,7 +1163,8 @@ function renderFooter() {
   var f = document.getElementById('app-footer');
   f.innerHTML = '<div class="footer-inner"><div class="footer-left"><span>© Chaos · ' + esc(CONFIG.programName) + '</span>' + (TOKEN ? '<span class="save-state" id="save-state"></span>' : '') + '</div>' +
     '<div class="footer-right">' + (TOKEN ? '<span class="hide-sm">' + icon('lock').replace('<svg', '<svg style="width:12px;height:12px;vertical-align:-1px"') + ' Private to your account</span><button type="button" class="linkish" data-action="exportData">' + icon('download') + 'Export my entries</button>' : '') +
-    '<span class="version" title="Prototype build">' + esc(CONFIG.version) + '</span></div></div>';
+    '</div></div>';
+  f.setAttribute('data-version', CONFIG.version);   // not shown; visible in the page source / dev tools
   renderSaveState();
 }
 function renderSaveState() {
@@ -1096,8 +1178,8 @@ function renderSaveState() {
 /* ---------------------------- Setup and overview -------------------------- */
 function asksHtml() {
   var asks = [
-    { icon: 'user', title: 'Set up your profile once, before you start using Glyph', text: 'About 5 minutes. We come back to it at the end to compare.', action: '<a class="btn btn-secondary" href="#profile">View profile</a>' },
-    { icon: 'note', title: 'Add a diary entry whenever something stands out', text: 'Use All entries. Once a week is a great rhythm; more is welcome, less is fine.', action: '<button type="button" class="btn btn-secondary" data-action="goWrite">Add entry</button>' },
+    { icon: 'user', title: 'Set up your profile once, before you start using Glyph', text: 'About 4 minutes: who you are, and how you put together your last drawing set. We come back to it at the end to compare.', action: '<a class="btn btn-secondary" href="#profile">View profile</a>' },
+    { icon: 'note', title: 'Add a diary entry once a week', text: 'Once a week is enough. Add more whenever something stands out.', action: '<button type="button" class="btn btn-secondary" data-action="goWrite">Add entry</button>' },
     { icon: 'mic', title: 'Talk to the AI interviewer whenever you like', text: 'As often as you want during the program. You can share your screen, and the AI interviewer may ask you specific questions.', action: interviewerButton('btn btn-secondary') }
   ];
   return asks.map(function (it) { return '<div class="ask"><span class="ask-icon">' + icon(it.icon) + '</span><div><strong class="h4">' + esc(it.title) + '</strong><p>' + esc(it.text) + '</p></div><div>' + it.action + '</div></div>'; }).join('');
@@ -1110,124 +1192,368 @@ function diaryTitle() {
 }
 function viewOverview() {
   var ways =
-    '<div class="card way"><span class="way-icon">' + icon('note') + '</span><div class="stack-8"><h3 class="h3">Write it here</h3><p class="muted">Quick notes, ideas, screenshots.</p><span class="time">2 min, a couple of times per week</span></div><button type="button" class="btn" data-action="goWrite">Add a diary entry</button></div>' +
+    '<div class="card way"><span class="way-icon">' + icon('note') + '</span><div class="stack-8"><h3 class="h3">Write it here</h3><p class="muted">Quick notes, ideas, screenshots.</p><span class="time">2 min, once a week is enough</span></div><button type="button" class="btn" data-action="goWrite">Add a diary entry</button></div>' +
     '<div class="card way"><span class="way-icon">' + icon('mic') + '</span><div class="stack-8"><h3 class="h3">Talk to our AI interviewer</h3><p class="muted">Talk it through instead of typing. Sharing your screen helps.</p><span class="time">5 to 10 min, or as long as you like</span></div>' + interviewerButton('btn btn-secondary') + (CONFIG.interviewerUrl ? '' : '<p class="caption">The interviewer link will appear here soon.</p>') + '</div>' +
     '<div class="card way"><span class="way-icon">' + icon('image') + '</span><div class="stack-8"><h3 class="h3">Share a file or recording</h3><p class="muted">A screenshot, a screen or voice recording, a document: anything that shows a bug, a confusing moment or a small win. Upload a screenshot, or add a link to a recording or document. Add one line of context.</p><span class="time">1 to 2 min</span></div><button type="button" class="btn btn-secondary" data-action="goWrite" data-more="1">Add a file</button></div>';
   return '<header class="page-head"><p class="overline">Overview</p><h1 class="h1">' + esc(diaryTitle()) + '</h1></header>' +
     '<section class="card hero solo"><div class="hero-main"><p class="overline">' + esc(CONFIG.programName) + ' · Participant diary</p><h2 class="display">Share what you notice while using Glyph</h2>' +
     '<p class="body1">A quick entry takes about 2 minutes. Rough notes, half sentences and screenshots are perfect: a messy note today is worth more to us than a polished one we never get.</p>' +
     '<div><button type="button" class="btn btn-lg" data-action="goWrite">' + icon('plus') + 'Add a diary entry</button></div></div></section>' +
+    profileCompleteHtml() +
     '<section class="stack-16"><h2 class="h2">Pick whichever way to share fits your day</h2><div class="grid-3">' + ways + '</div></section>' +
     '<section class="card"><div class="card-head"><div><h2 class="h2">What we ask of you</h2></div></div><div class="asks" data-derived="asks">' + asksHtml() + '</div></section>' +
     '<section class="banner info">' + icon('lock') + '<div class="stack-8"><strong>Your diary is private to your account.</strong><span>Only your own entries are shown here.</span></div></section><div id="banners"></div>';
 }
 
-/* Profile fields. The first-time setup wizard (four pages) and the About you / Your workflow
-   tabs render the same blocks, bound to the same state, so answers save as you type. */
+/* ---------------------------------- Roadmap -------------------------------- */
+/* Three stages, each a list the participant puts in order. Any item can move to another stage;
+   a participant's own suggestion is marked as not on the roadmap yet. Saved as appState.roadmap.
+   Keep RM_COLUMNS and RM_ITEMS in step with ROADMAP_* in Code.gs (the sheet shows these names). */
+var RM_COLUMNS = [
+  { id: 'jan', when: '27 January', lead: 'Everything Glyph does for you today, working in Veras.' },
+  { id: 'mar', when: '27 March', lead: 'From parity to your firm’s standards: Glyph learns how your office draws and annotates more of the set.' },
+  { id: 'later', when: 'Beyond', lead: 'Toward the whole set: harder conditions, checks as the model changes, other disciplines. No dates yet.' }
+];
+var RM_ITEMS = [
+  { id: 'dims-plans', col: 'jan', title: 'Dimensions on floor plans', what: 'Available now, with a preview before anything is written to Revit.' },
+  { id: 'dims-views', col: 'jan', title: 'Dimensions on elevations and sections', what: 'Extend dimensioning beyond floor plans.' },
+  { id: 'tagging', col: 'jan', title: 'Tagging', what: 'Tag doors, windows and rooms automatically.' },
+  { id: 'view-creation', col: 'jan', title: 'View creation', what: 'Create plans, ceiling plans, elevations and sections.' },
+  { id: 'sheets', col: 'jan', title: 'Sheet creation and sheet packing', what: 'Create sheets and fit views onto them.' },
+  { id: 'repeat-runs', col: 'jan', title: 'Repeatable runs', what: 'Run a saved set of steps again and get the same result every time.' },
+  { id: 'project-budgets', col: 'jan', title: 'Credit budgets and usage by project', what: 'Set and track credit use per project.' },
+  { id: 'firm-standards', col: 'mar', title: 'Firm standards learned from past projects', what: 'Learn your office’s drafting standards from past work.' },
+  { id: 'material-tags', col: 'mar', title: 'Material tags', what: 'Tag materials automatically.' },
+  { id: 'spot-elevations', col: 'mar', title: 'Spot elevations', what: 'Place spot elevations automatically.' },
+  { id: 'section-views', col: 'mar', title: 'Section views', what: 'Create section views automatically.' },
+  { id: 'mullions', col: 'later', title: 'Mullions in wall sections', what: 'Dimension curtain-wall mullions in wall sections.' },
+  { id: 'window-dims', col: 'later', title: 'Window dimensions without a host wall', what: 'Dimension windows and openings that are not hosted in a wall.' },
+  { id: 'revision-clouds', col: 'later', title: 'Revision clouds', what: 'Add revision clouds to changed areas on sheets.' },
+  { id: 'tag-alignment', col: 'later', title: 'Tag alignment', what: 'Line tags up in columns and rows so they do not overlap.' },
+  { id: 'legends', col: 'later', title: 'Legends and schedules', what: 'Place legends and schedules on sheets without selecting views first.' },
+  { id: 'views-by-room', col: 'later', title: 'Views by room: every wall', what: 'Group rooms by proximity and place an elevation for every wall, not just four.' },
+  { id: 'bim-manager', col: 'later', title: 'BIM manager mode', what: 'Set up Glyph once for the whole office.' },
+  { id: 'model-checks', col: 'later', title: 'Checks on each model revision', what: 'Re-check the documentation when the model changes.' },
+  { id: 'structural-mep', col: 'later', title: 'Structural and MEP documentation', what: 'Extend automated documentation beyond architecture.' },
+  { id: 'bake', col: 'later', title: 'Levels, grids and dimensions in Revit, Rhino and SketchUp', what: 'Write results back as native elements in the design tool.' }
+];
+var RM_BY_ID = {}, RM_COL_BY_ID = {};
+RM_ITEMS.forEach(function (it) { RM_BY_ID[it.id] = it; });
+RM_COLUMNS.forEach(function (c) { RM_COL_BY_ID[c.id] = c; });
+var RM_GRIP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/></svg>';
+function rmPlanOrder(col) { return RM_ITEMS.filter(function (it) { return it.col === col; }).map(function (it) { return it.id; }); }
+function rmBlank() { var order = {}; RM_COLUMNS.forEach(function (c) { order[c.id] = rmPlanOrder(c.id); }); return { v: 4, order: order, notes: {}, added: [], changed: false, updatedAt: null }; }
+/* A saved order is repaired against the current plan: unknown items are dropped, and an item
+   that is new since then goes last in its planned stage. */
+function rmClean(raw) {
+  var s = rmBlank();
+  if (!raw || typeof raw !== 'object' || raw.v !== 4 || !raw.order || typeof raw.order !== 'object') return s;
+  var mine = {}, seen = {};
+  if (Array.isArray(raw.added)) raw.added.forEach(function (x) {
+    if (!x || typeof x.title !== 'string' || !x.title.trim() || typeof x.id !== 'string' || !/^u[a-z0-9]{1,16}$/.test(x.id) || RM_BY_ID[x.id] || mine[x.id]) return;
+    s.added.push({ id: x.id, title: x.title.slice(0, 120), at: x.at || null }); mine[x.id] = true;
+  });
+  RM_COLUMNS.forEach(function (c) {
+    s.order[c.id] = [];
+    if (Array.isArray(raw.order[c.id])) raw.order[c.id].forEach(function (id) { if (seen[id]) return; if (RM_BY_ID[id] || mine[id]) { seen[id] = true; s.order[c.id].push(id); } });
+  });
+  RM_ITEMS.forEach(function (it) { if (!seen[it.id]) { seen[it.id] = true; s.order[it.col].push(it.id); } });
+  s.added.forEach(function (x) { if (!seen[x.id]) { seen[x.id] = true; s.order.later.push(x.id); } });
+  if (raw.notes && typeof raw.notes === 'object') Object.keys(seen).forEach(function (id) { if (typeof raw.notes[id] === 'string' && raw.notes[id]) s.notes[id] = raw.notes[id].slice(0, 600); });
+  s.changed = raw.changed === true; s.updatedAt = raw.updatedAt || null;
+  return s;
+}
+var rmUi = { openNotes: {}, adding: null, addDraft: { title: '', note: '' }, resetArm: false };
+function rmState() { return appState.roadmap; }
+function rmGet(id) {
+  if (RM_BY_ID[id]) return RM_BY_ID[id];
+  var a = rmState().added; for (var i = 0; i < a.length; i++) if (a[i].id === id) return { id: id, title: a[i].title, mine: true };
+  return null;
+}
+function rmColOf(id) { for (var i = 0; i < RM_COLUMNS.length; i++) if (rmState().order[RM_COLUMNS[i].id].indexOf(id) >= 0) return RM_COLUMNS[i].id; return null; }
+function rmSave() { rmState().updatedAt = new Date().toISOString(); touch(); }
+function rmSay(msg) { var el = document.getElementById('rm-live'); if (el) el.textContent = msg; }
+function rmWhere(id) { var c = rmColOf(id), list = rmState().order[c]; return 'position ' + (list.indexOf(id) + 1) + ' of ' + list.length + ' in ' + RM_COL_BY_ID[c].when; }
+function rmRefocus(key) { var el = key && document.querySelector('[data-key="' + key + '"]'); if (el) el.focus({ preventScroll: true }); return !!el; }
+function rmReveal(id, block) { var row = document.querySelector('.rm-row[data-id="' + id + '"]'); if (row && row.scrollIntoView) row.scrollIntoView({ block: block || 'nearest' }); }
+function rmNoteBtnHtml(id, title) { return '<button type="button" class="icon-btn sm rm-note-btn" data-action="rmOpenNote" data-id="' + esc(id) + '" aria-label="Add a note: ' + esc(title) + '" title="Add a note">' + icon('note') + '</button>'; }
+function rmRowHtml(id, col) {
+  var it = rmGet(id); if (!it) return '';
+  var note = rmState().notes[id] || '', mine = !!it.mine, open = mine || !!note || !!rmUi.openNotes[id], moved = !mine && it.col !== col;
+  return '<li class="rm-row' + (mine ? ' mine' : '') + '" data-id="' + esc(id) + '">' +
+    '<button type="button" class="rm-handle" data-handle data-key="h:' + esc(id) + '" aria-label="' + esc(it.title) + '. Drag to move, or press the arrow keys: up and down within a column, left and right to another column." title="Drag to move">' + RM_GRIP + '<span class="rm-num tnum" aria-hidden="true"></span></button>' +
+    '<div class="rm-main"><div class="rm-title"><h3 class="h4">' + esc(it.title) + '</h3>' + (mine ? '<span class="badge rm-badge">Your suggestion</span>' : '') + '</div>' +
+    (mine ? '<p class="rm-what">Not on the roadmap yet.</p>' : (it.what ? '<p class="rm-what">' + esc(it.what) + '</p>' : '')) +
+    (moved ? '<p class="rm-moved">Our plan: ' + esc(RM_COL_BY_ID[it.col].when) + '</p>' : '') +
+    (open ? '<div class="stack-8 rm-note"><label class="rm-label" for="rmnote-' + esc(id) + '">' + (mine ? 'Why it matters <span class="rm-rec">(recommended)</span>' : 'Your note') + '</label><textarea class="input textarea" id="rmnote-' + esc(id) + '" data-rm-note="' + esc(id) + '" maxlength="600" rows="2" placeholder="' + (mine ? 'Which drawings, at what stage, and what you do today' : 'Where it matters, or where it breaks today') + '">' + esc(note) + '</textarea></div>' : '') + '</div>' +
+    '<div class="rm-actions">' + (open ? '' : rmNoteBtnHtml(id, it.title)) +
+    (mine ? '<button type="button" class="icon-btn sm danger" data-action="rmRemoveAdded" data-id="' + esc(id) + '" aria-label="Remove: ' + esc(it.title) + '" title="Remove">' + icon('trash') + '</button>' : '') + '</div></li>';
+}
+function rmAddHtml(c) {
+  if (rmUi.adding !== c.id) return '<button type="button" class="rm-add-btn" data-action="rmStartAdd" data-col="' + c.id + '" data-key="add:' + c.id + '" aria-label="Suggest a feature under ' + esc(c.when) + '">' + icon('plus') + 'Suggest a feature</button>';
+  return '<form class="card rm-add-form stack-12" id="rm-add-form" novalidate>' +
+    '<div class="stack-8"><label class="rm-label" for="rm-add-title">What do you need Glyph to do?</label><input class="input" id="rm-add-title" maxlength="120" autocomplete="off" placeholder="For example: dimension stair runs and landings" value="' + esc(rmUi.addDraft.title) + '"><p class="field-error" id="rm-add-err" role="alert" hidden></p></div>' +
+    '<div class="stack-8"><label class="rm-label" for="rm-add-note">Why it matters <span class="rm-rec">(recommended)</span></label><textarea class="input textarea" id="rm-add-note" maxlength="600" rows="3" placeholder="Which drawings, at what stage, and what you do today">' + esc(rmUi.addDraft.note) + '</textarea></div>' +
+    '<p class="rm-what">It appears as your suggestion. It is not on the roadmap until we take it on.</p>' +
+    '<div class="rm-add-actions"><button type="submit" class="btn">Add suggestion</button><button type="button" class="btn btn-secondary" data-action="rmCancelAdd">Cancel</button></div></form>';
+}
+function rmBoardHtml() {
+  var st = rmState();
+  return RM_COLUMNS.map(function (c) {
+    return '<div class="rm-col" data-col="' + c.id + '"><div class="rm-col-head"><h2 class="h2">' + esc(c.when) + '</h2><p class="muted body2">' + esc(c.lead) + '</p></div>' +
+      '<div class="rm-col-body"><ol class="rm-list" data-col="' + c.id + '" aria-label="' + esc(c.when) + ', in your order">' + st.order[c.id].map(function (id) { return rmRowHtml(id, c.id); }).join('') + '</ol>' +
+      rmAddHtml(c) + '</div></div>';
+  }).join('');
+}
+function rmRenderBoard() { var b = document.getElementById('rm-board'); if (b) b.innerHTML = rmBoardHtml(); }
+function viewRoadmap() {
+  return '<header class="page-head"><p class="overline">Roadmap</p><h1 class="h1">Glyph in Veras</h1><p class="muted">Drag the features your practice needs most to the top of each column. Add a note to explain a choice, or suggest a feature we’ve missed.</p></header>' +
+    '<section class="stack-8" aria-label="Roadmap"><p class="rm-hint">To reorder with the keyboard, select a drag handle and use the arrow keys: up and down within a column, left and right between columns.</p>' +
+    '<div class="rm-board" id="rm-board">' + rmBoardHtml() + '</div>' +
+    '<div class="rm-foot"><span>Your order is one input to the roadmap. We also weigh effort, how many firms raised it, and evidence from live projects.</span>' +
+    '<button type="button" class="linkish" data-action="rmReset">' + (rmUi.resetArm ? 'Click again to go back to our order' : 'Start over from our order') + '</button></div></section><div id="banners"></div>';
+}
+function rmMoveWithin(id, to) {
+  var list = rmState().order[rmColOf(id)], from = list.indexOf(id);
+  to = Math.max(0, Math.min(list.length - 1, to));
+  if (from < 0 || from === to) return;
+  list.splice(to, 0, list.splice(from, 1)[0]);
+  rmState().changed = true; rmSave(); rmRenderBoard(); rmRefocus('h:' + id); rmReveal(id);
+  rmSay(rmGet(id).title + ': ' + rmWhere(id));
+}
+function rmMoveAcross(id, dir) {
+  var it = rmGet(id); if (!it) return;
+  var st = rmState(), from = rmColOf(id), i = RM_COLUMNS.map(function (c) { return c.id; }).indexOf(from) + dir;
+  if (i < 0 || i >= RM_COLUMNS.length) return;
+  st.order[from] = st.order[from].filter(function (x) { return x !== id; });
+  st.order[RM_COLUMNS[i].id].push(id);
+  st.changed = true; rmSave(); rmRenderBoard(); rmRefocus('h:' + id); rmReveal(id);
+  rmSay(it.title + ': ' + rmWhere(id));
+}
+/* Dragging uses pointer events, so the same code serves mouse, pen and touch. */
+var rmDrag = null;
+function rmListAt(x, y) {
+  var cols = document.querySelectorAll('.rm-col'), i, r;
+  var side = cols.length > 1 && cols[1].getBoundingClientRect().left > cols[0].getBoundingClientRect().left + 10;
+  for (i = 0; i < cols.length; i++) { r = cols[i].getBoundingClientRect(); if (side ? (x >= r.left && x <= r.right) : (y >= r.top && y <= r.bottom)) return cols[i].querySelector('.rm-list'); }
+  return null;
+}
+function rmPlace() {
+  var d = rmDrag, row = d.row, y = d.y, before = null;
+  row.style.transform = '';
+  var list = rmListAt(d.x, y) || row.parentNode, kids = list.children;
+  for (var i = 0; i < kids.length; i++) { if (kids[i] === row) continue; var r = kids[i].getBoundingClientRect(); if (y < r.top + r.height / 2) { before = kids[i]; break; } }
+  if (row.parentNode !== list || before !== row.nextElementSibling) list.insertBefore(row, before);
+  var now = row.getBoundingClientRect();
+  row.style.transform = 'translate(' + Math.round(d.x - d.offsetX - now.left) + 'px,' + Math.round(y - d.offsetY - now.top) + 'px)';
+}
+function rmTick() {
+  if (!rmDrag) return;
+  var edge = 70, top = 190, y = rmDrag.y, v = 0;   /* 190 = sticky header, tabs and column heading */
+  if (y < top + edge) v = -Math.ceil((top + edge - y) / 5); else if (y > window.innerHeight - edge) v = Math.ceil((y - (window.innerHeight - edge)) / 5);
+  if (v) { window.scrollBy(0, v); rmPlace(); }
+  rmDrag.raf = requestAnimationFrame(rmTick);
+}
+function rmEndDrag(e) {
+  if (!rmDrag || (e && e.pointerId !== rmDrag.pid)) return;
+  var d = rmDrag; rmDrag = null; cancelAnimationFrame(d.raf);
+  if (!d.moved) return;
+  d.row.style.transform = ''; d.row.classList.remove('dragging'); document.body.classList.remove('is-dragging');
+  var st = rmState(), next = {};
+  RM_COLUMNS.forEach(function (c) { next[c.id] = Array.prototype.map.call(document.querySelector('.rm-list[data-col="' + c.id + '"]').children, function (el) { return el.dataset.id; }); });
+  if (JSON.stringify(next) !== JSON.stringify(st.order)) { st.order = next; st.changed = true; rmSave(); rmSay(rmGet(d.id).title + ': ' + rmWhere(d.id)); }
+  rmRenderBoard(); rmRefocus('h:' + d.id);
+}
+document.addEventListener('pointerdown', function (e) {
+  var h = e.target.closest && e.target.closest('.rm-handle');
+  if (!h || rmDrag || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  var row = h.closest('.rm-row'), r = row.getBoundingClientRect();
+  rmDrag = { row: row, id: row.dataset.id, pid: e.pointerId, x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, offsetX: e.clientX - r.left, offsetY: e.clientY - r.top, moved: false, raf: 0 };
+  try { h.setPointerCapture(e.pointerId); } catch (err) {}
+});
+document.addEventListener('pointermove', function (e) {
+  if (!rmDrag || e.pointerId !== rmDrag.pid) return;
+  rmDrag.x = e.clientX; rmDrag.y = e.clientY;
+  if (!rmDrag.moved) {
+    if (Math.abs(e.clientY - rmDrag.startY) < 4 && Math.abs(e.clientX - rmDrag.startX) < 4) return;   /* a tap or a click is not a drag */
+    rmDrag.moved = true; rmDrag.row.classList.add('dragging'); document.body.classList.add('is-dragging');
+    rmDrag.raf = requestAnimationFrame(rmTick);
+  }
+  rmPlace(); e.preventDefault();
+});
+document.addEventListener('pointerup', rmEndDrag);
+document.addEventListener('pointercancel', rmEndDrag);
+document.addEventListener('keydown', function (e) {
+  var h = e.target.closest && e.target.closest('.rm-handle'); if (!h) return;
+  var id = h.closest('.rm-row').dataset.id, list = rmState().order[rmColOf(id)], i = list.indexOf(id);
+  if (e.key === 'ArrowUp') rmMoveWithin(id, i - 1);
+  else if (e.key === 'ArrowDown') rmMoveWithin(id, i + 1);
+  else if (e.key === 'Home') rmMoveWithin(id, 0);
+  else if (e.key === 'End') rmMoveWithin(id, list.length - 1);
+  else if (e.key === 'ArrowLeft') rmMoveAcross(id, -1);
+  else if (e.key === 'ArrowRight') rmMoveAcross(id, 1);
+  else return;
+  e.preventDefault();
+});
+document.addEventListener('input', function (e) {
+  var t = e.target; if (!t) return;
+  if (t.id === 'rm-add-title') { rmUi.addDraft.title = t.value; t.classList.remove('invalid'); t.removeAttribute('aria-invalid'); var er = document.getElementById('rm-add-err'); if (er) er.hidden = true; return; }
+  if (t.id === 'rm-add-note') { rmUi.addDraft.note = t.value; return; }
+  var id = t.dataset && t.dataset.rmNote; if (!id) return;
+  if (t.value.trim()) rmState().notes[id] = t.value.slice(0, 600); else delete rmState().notes[id];
+  rmSave();
+});
+/* Leaving a note empty closes it again. A suggestion keeps its "Why it matters" box open. */
+document.addEventListener('focusout', function (e) {
+  var t = e.target, id = t && t.dataset && t.dataset.rmNote;
+  if (!id || t.value.trim()) return;
+  var it = rmGet(id); if (!it || it.mine) return;
+  delete rmState().notes[id]; delete rmUi.openNotes[id];
+  setTimeout(function () {
+    if (!t.isConnected || t.value.trim() || document.activeElement === t) return;
+    var row = t.closest('.rm-row'), box = t.closest('.rm-note'), acts = row && row.querySelector('.rm-actions');
+    if (!box || !acts) return;
+    box.remove();
+    if (!acts.querySelector('.rm-note-btn')) acts.insertAdjacentHTML('afterbegin', rmNoteBtnHtml(id, it.title));
+  }, 0);
+});
+document.addEventListener('submit', function (e) {
+  if (!e.target || e.target.id !== 'rm-add-form') return;
+  e.preventDefault();
+  var title = document.getElementById('rm-add-title'), err = document.getElementById('rm-add-err'), t = title.value.trim(), note = document.getElementById('rm-add-note').value.trim(), col = rmUi.adding, st = rmState();
+  if (!t) { title.classList.add('invalid'); title.setAttribute('aria-invalid', 'true'); err.textContent = 'Say in a few words what you need.'; err.hidden = false; title.focus(); return; }
+  var id = 'u' + Date.now().toString(36);
+  st.added.push({ id: id, title: t.slice(0, 120), at: new Date().toISOString() });
+  st.order[col].push(id);
+  if (note) st.notes[id] = note.slice(0, 600);
+  st.changed = true; rmUi.adding = null; rmUi.addDraft = { title: '', note: '' };
+  rmSave(); rmRenderBoard(); rmRefocus('h:' + id); rmReveal(id, 'center');
+  rmSay('Added as your suggestion, ' + rmWhere(id) + '. Move it to where it belongs.');
+});
+
+/* Profile fields. The first-time setup wizard (two pages) and the About you / Your workflow
+   tabs under Profile render the same blocks, bound to the same state, so answers save as you type. */
 var ROLES = ['Architect', 'Project architect', 'Designer', 'BIM / CAD manager', 'Documentation lead', 'Principal / owner'];
-var PROJECT_TYPES = ['Residential', 'Commercial', 'Interiors', 'Mixed-use', 'Public / civic', 'Industrial'];
-var TOOLS = ['Revit', 'Archicad', 'AutoCAD', 'SketchUp', 'Rhino', 'Vectorworks', 'Bluebeam'];
-var AI_OPTS = [{ v: 'regular', l: 'Yes, regularly' }, { v: 'tried', l: 'I’ve tried it' }, { v: 'no', l: 'Not yet' }];
+var ISSUES = [{ v: 'dd', l: 'Design development set' }, { v: 'permit', l: 'Permit set' }, { v: 'bid', l: 'Bid or pricing set' }, { v: 'cd', l: 'Construction documents, progress set' }, { v: 'ifc', l: 'Issued for construction' }, { v: 'addendum', l: 'Addendum or bulletin' }, { v: 'other', l: 'Other' }];
+var MODES = [{ v: 'manual', l: 'Manual' }, { v: 'mixed', l: 'Mixed' }, { v: 'automated', l: 'Automated' }];
+var TASK_AI = [{ v: 'no', l: 'No' }, { v: 'some', l: 'A little' }, { v: 'yes', l: 'Yes' }];
+/* Keep in step with TASK_GROUPS in Code.gs (the sheet shows the group and task names) */
+var TASK_GROUPS = [
+  { title: 'Setting up', tasks: [['sheetlist', 'Sheet list and title blocks', 'Cartoon set, sheet index, title block data.'], ['standards', 'View templates and graphic standards', 'Line weights, visibility, filters, view types.']] },
+  { title: 'Views', tasks: [['plans', 'Floor plans and enlarged plans', ''], ['rcp', 'Reflected ceiling plans', ''], ['elevs', 'Exterior and interior elevations', ''], ['sections', 'Building and wall sections', ''], ['details', 'Details', 'Detail views, detail components, callouts.'], ['code', 'Code, life safety and area plans', '']] },
+  { title: 'Annotation', tasks: [['dims', 'Dimensioning', ''], ['tags', 'Tagging', 'Doors, windows, rooms, walls, materials.'], ['keynotes', 'Keynotes and text notes', ''], ['refs', 'View references', 'Section marks, callouts, elevation markers, grids and levels.']] },
+  { title: 'Schedules and data', tasks: [['schedules', 'Schedules', 'Doors, windows, finishes, equipment.'], ['legends', 'Legends and general notes', ''], ['params', 'Model data behind the schedules', 'Parameters, type marks, room data.']] },
+  { title: 'Sheets', tasks: [['layout', 'Placing views on sheets', ''], ['numbering', 'View titles, numbering and cross-references', '']] },
+  { title: 'Coordination', tasks: [['links', 'Consultant backgrounds and linked models', 'Structure, MEP, civil.'], ['specs', 'Keeping drawings and specifications in step', '']] },
+  { title: 'Checking and issue', tasks: [['redlines', 'Marking up and picking up redlines', ''], ['qaqc', 'QA/QC and backchecking the set', ''], ['revisions', 'Revisions', 'Clouds, revision schedule, addenda and bulletins.'], ['publish', 'Printing, publishing and transmittals', '']] }
+];
+var TASK_COUNT = TASK_GROUPS.reduce(function (n, g) { return n + g.tasks.length; }, 0);
 function opts(list) { return list.map(function (l) { return { v: l, l: l }; }).concat([{ v: 'other', l: 'Other' }]); }
-function hoursPer() { return appState.workflow.hoursUnit === 'month' ? 'month' : 'week'; }
-function stepsGiven() { return appState.workflow.stepsMode === 'text' ? filled(appState.workflow.stepsText) : namedSteps().length > 0; }
-function reqLabel(label) { return esc(label); }
 function otherBox(src, bind, ph) {
   var v = getPath(src), on = Array.isArray(v) ? v.indexOf('other') > -1 : v === 'other';
   return '<div data-derived="other" data-src="' + src + '" data-other="' + bind + '" data-ph="' + esc(ph) + '">' + (on ? field({ bind: bind, placeholder: ph }) : '') + '</div>';
 }
 function wizErr(k) { return ui.wizErrors && ui.wizErrors[k]; }
-function hoursHtml() {
-  var w = 'workflow.', u = 'h / ' + hoursPer();
-  return '<div class="grid-2">' + field({ bind: w + 'hoursPersonal', label: 'Your documentation hours', type: 'number', unit: u, optional: true }) + field({ bind: w + 'hoursTeam', label: 'Your team in total', type: 'number', unit: u, optional: true }) + '</div>';
+/* Every task in display order, the participant's own tasks last */
+function allTasks() {
+  var out = [];
+  TASK_GROUPS.forEach(function (g) { g.tasks.forEach(function (t) { out.push({ id: t[0], title: t[1], group: g.title }); }); });
+  appState.workflow.tasks.custom.forEach(function (c) { out.push({ id: c.id, title: c.title, group: 'Your own', custom: true }); });
+  return out;
 }
-function aiNoteHtml() {
-  var c = appState.workflow.challenges;
-  if (!c.aiUse) return '';
-  return field({ bind: 'workflow.challenges.aiToday', label: c.aiUse === 'no' ? 'What has held you back?' : 'Where, and how well does it work?', type: 'textarea', rows: 2, optional: true });
+function tickedTasks() { var on = appState.workflow.tasks.on; return allTasks().filter(function (t) { return on[t.id]; }); }
+function taskF(id) { var f = appState.workflow.tasks.f; if (!f[id]) f[id] = { tools: '', time: '', mode: '', ai: '' }; return f[id]; }
+function taskCountText() { return tickedTasks().length + ' of ' + (TASK_COUNT + appState.workflow.tasks.custom.length) + ' ticked'; }
+/* Profile completeness on the Overview: five meaningful items, 20% each. Ticking every task is not needed. */
+function profileChecks() {
+  var a = appState.about, w = appState.workflow, ticked = tickedTasks();
+  return [
+    { label: 'Name, company and role', done: filled(a.name) && filled(a.company) && filled(a.role) && (a.role !== 'other' || filled(a.roleOther)), tab: 'profile', i: 0, next: 'Add your name, company and role' },
+    { label: 'Team size or teammates', done: filled(a.teamSize) || filled(a.teammates), tab: 'profile', i: 0, next: 'Add your team size' },
+    { label: 'Your last drawing set', done: filled(w.issue.type) && filled(w.issue.sheets), tab: 'workflow', i: 1, next: 'Add what you last issued and how many sheets' },
+    { label: 'Tasks you did', done: ticked.length > 0, tab: 'workflow', i: 1, next: 'Tick the tasks you did on your last set' },
+    { label: 'Time on your tasks', done: ticked.length > 0 && ticked.every(function (t) { return filled(taskF(t.id).time); }), tab: 'workflow', i: 1, next: 'Add your time on each ticked task' }
+  ];
 }
-function stepsBodyHtml() {
-  var w = appState.workflow;
-  if (w.stepsMode === 'text') return field({ bind: 'workflow.stepsText', label: 'Describe your steps', help: 'Write it the way you’d explain it to a colleague: what you do first, next, and roughly how long each part takes.', type: 'textarea', rows: 7, placeholder: 'e.g. First I set up sheets and views in Revit, about 3 hours per project. Then annotating and dimensioning, 5 to 6 hours…', error: wizErr('steps') }) +
-    '<div class="banner info">' + icon('info') + '<span>The program team turns your description into a step list. You can also list the steps yourself, so your weekly check-ins can refer to them.</span></div>';
-  var steps = w.steps;
-  var rows = steps.map(function (s, i) {
-    var p = 'workflow.steps#' + s.id + '.';
-    return '<div class="step-row"><span class="step-num tnum">' + (i + 1) + '</span><div class="step-fields"><div class="step-grid">' +
-      field({ bind: p + 'step', label: 'Step', placeholder: s.placeholder || 'Name this step', error: i === 0 ? wizErr('steps') : '' }) +
-      field({ bind: p + 'tools', label: 'Tool(s) used', placeholder: 'e.g. Revit' }) +
-      field({ bind: p + 'time', label: 'Time per project', type: 'number', unit: 'hours', placeholder: 'approx.' }) + '</div><div class="step-segs">' +
-      q('Mostly manual or automated?', '', group({ bind: p + 'mode', aria: 'Manual or automated', options: [{ v: 'manual', l: 'Manual' }, { v: 'mixed', l: 'Mixed' }, { v: 'automated', l: 'Automated' }] })) +
-      q('Any AI used here?', '', group({ bind: p + 'ai', aria: 'AI used', options: [{ v: 'no', l: 'No' }, { v: 'some', l: 'A little' }, { v: 'yes', l: 'Yes' }] })) +
-      '</div></div><div class="step-tools">' +
-      '<button type="button" class="icon-btn" data-action="moveStep" data-id="' + s.id + '" data-dir="-1" aria-label="Move step up"' + (i === 0 ? ' disabled' : '') + '>' + icon('up') + '</button>' +
-      '<button type="button" class="icon-btn" data-action="moveStep" data-id="' + s.id + '" data-dir="1" aria-label="Move step down"' + (i === steps.length - 1 ? ' disabled' : '') + '>' + icon('down') + '</button>' +
-      '<button type="button" class="icon-btn danger" data-action="removeStep" data-id="' + s.id + '" aria-label="Remove step">' + icon('trash') + '</button></div></div>';
+function profileCompleteHtml() {
+  var checks = profileChecks(), done = checks.filter(function (c) { return c.done; }).length, pct = Math.round(done / checks.length * 100);
+  if (pct === 100) return '';   // complete: the card steps aside
+  var next = checks.find(function (c) { return !c.done; });
+  var list = checks.map(function (c) {
+    var dot = '<span class="pc-dot" aria-hidden="true">' + (c.done ? icon('check') : '') + '</span>';
+    return '<li' + (c.done ? ' class="done"' : '') + '>' + dot + (c.done ? esc(c.label) + '<span class="vh"> (done)</span>'
+      : '<button type="button" class="linkish" data-action="goProfileEdit" data-tab="' + c.tab + '" data-i="' + c.i + '">' + esc(c.label) + '</button>') + '</li>';
   }).join('');
-  return '<div class="steps">' + (rows || '<div class="empty"><p>No steps yet.</p></div>') + '</div><div><button type="button" class="btn btn-secondary" data-action="addStep">' + icon('plus') + 'Add a step</button></div>';
+  return '<section class="card pc" aria-labelledby="pc-h"><div class="pc-top"><div><h2 class="h2" id="pc-h">Your profile is ' + pct + '% complete</h2>' +
+    '<p class="muted body2">Next: ' + esc(next.next) + '. It’s optional, but the more you share, the better we can compare at the end of the program.</p></div>' +
+    '<button type="button" class="btn btn-secondary" data-action="goProfileEdit" data-tab="' + next.tab + '" data-i="' + next.i + '">' + icon('edit') + 'Complete your profile</button></div>' +
+    '<div class="pc-bar" role="progressbar" aria-label="Profile complete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-valuetext="' + pct + '%"><span style="width:' + pct + '%"></span></div>' +
+    '<ul class="pc-list">' + list + '</ul></section>';
+}
+function issueLabel() { var i = appState.workflow.issue; if (i.type === 'other') return filled(i.other) ? i.other : 'Other'; return (ISSUES.find(function (o) { return o.v === i.type; }) || {}).l || ''; }
+function taskRow(id, title, desc, custom) {
+  var on = !!appState.workflow.tasks.on[id], p = 'workflow.tasks.f.' + id + '.';
+  if (on) taskF(id);
+  return '<li class="b-row' + (on ? ' on' : '') + '"><label class="b-head"><input type="checkbox" id="tk-' + esc(id) + '" data-bind="workflow.tasks.on.' + esc(id) + '" data-kind="checkbox" data-rerender' + (on ? ' checked' : '') + '><span><span class="t">' + esc(title) + '</span>' + (desc ? '<span class="d">' + esc(desc) + '</span>' : '') + '</span></label>' +
+    (on ? '<div class="b-fields">' +
+      field({ bind: p + 'tools', label: 'Tool(s) used', placeholder: 'e.g. Revit' }) +
+      field({ bind: p + 'time', label: 'Your time', type: 'number', unit: 'hours', placeholder: 'approx.' }) +
+      q('Mostly manual or automated?', '', group({ bind: p + 'mode', aria: 'Manual or automated: ' + title, options: MODES })) +
+      q('Any AI used here?', '', group({ bind: p + 'ai', aria: 'AI used: ' + title, options: TASK_AI })) + '</div>' : '') +
+    (custom ? '<div><button type="button" class="linkish" data-action="removeTask" data-id="' + esc(id) + '">Remove this task</button></div>' : '') + '</li>';
+}
+function workflowPageHtml() {
+  var w = appState.workflow;
+  var ctx = '<div class="ctx">' +
+    q('What did you last issue?', '', group({ bind: 'workflow.issue.type', chips: true, aria: 'What you last issued', options: ISSUES }) + otherBox('workflow.issue.type', 'workflow.issue.other', 'What was it?'), { optional: true }) +
+    field({ bind: 'workflow.issue.sheets', label: 'About how many sheets?', type: 'number', unit: 'sheets', step: '1', optional: true }) + '</div>';
+  var groups = TASK_GROUPS.map(function (g) {
+    return '<div class="b-group"><h3 class="h4">' + esc(g.title) + '</h3><ul class="b-list">' + g.tasks.map(function (t) { return taskRow(t[0], t[1], t[2], false); }).join('') + '</ul></div>';
+  }).join('');
+  var mine = w.tasks.custom.length ? '<div class="b-group"><h3 class="h4">Your own</h3><ul class="b-list">' + w.tasks.custom.map(function (c) { return taskRow(c.id, c.title, '', true); }).join('') + '</ul></div>' : '';
+  var add = ui.addingTask
+    ? '<div class="add-task"><div class="q"><label class="q-label" for="new-task">Name the task</label><input class="input' + (ui.addTaskErr ? ' invalid' : '') + '" id="new-task" maxlength="80" autocomplete="off" placeholder="For example: door hardware coordination">' + errHtml(ui.addTaskErr) + '</div>' +
+      '<div class="add-task-btns"><button type="button" class="btn" data-action="addTask">Add</button><button type="button" class="btn btn-secondary" data-action="cancelAddTask">Cancel</button></div></div>'
+    : '<div><button type="button" class="btn btn-secondary" data-action="startAddTask">' + icon('plus') + 'Add a task that is missing</button></div>';
+  return '<div class="stack-16">' + ctx +
+    '<p class="b-count" data-derived="taskCount" aria-live="polite">' + esc(taskCountText()) + '</p>' + groups + mine + add +
+    field({ bind: 'workflow.tasksNote', label: 'Anything about how the set gets made that this list misses?', type: 'textarea', rows: 3, optional: true, placeholder: 'For example: who sets up the sheets, what gets checked by whom, what always gets redone' }) + '</div>';
 }
 var PROFILE_PAGES = [
-  { id: 'about', nav: 'About you', title: 'About you', sub: 'The basics, so we know who we’re talking to.', body: function () {
+  { id: 'about', nav: 'About you', time: 'About 1 minute', title: 'About you', sub: 'The basics, so we know who we’re talking to.', body: function () {
     var a = 'about.';
     return '<div class="wiz-grid">' +
       field({ bind: a + 'name', label: 'Your name', placeholder: 'e.g. Alex Kim', cls: 'half', error: wizErr('name') }) +
-      field({ bind: a + 'company', label: 'Company', placeholder: 'e.g. Studio North', cls: 'half', optional: true }) +
+      field({ bind: a + 'company', label: 'Company', placeholder: 'e.g. Studio North', cls: 'half', error: wizErr('company') }) +
       q('Role', '', group({ bind: a + 'role', chips: true, rerender: true, aria: 'Role', options: opts(ROLES) }) + otherBox(a + 'role', a + 'roleOther', 'Type your role'), { error: wizErr('role') }) +
       field({ bind: a + 'teamSize', label: 'Team size', type: 'number', unit: 'people', step: '1', cls: 'half', optional: true }) +
       field({ bind: a + 'teammates', label: 'Teammates also using Glyph', placeholder: 'Names or roles', cls: 'half', optional: true }) + '</div>';
   } },
-  { id: 'work', nav: 'How you work', title: 'How you work', sub: 'Your projects, tools and time spent on documentation today. Best guesses are fine.', body: function () {
-    var a = 'about.', w = 'workflow.';
-    return '<div class="wiz-grid">' +
-      q('Project types', 'Pick all that apply.', group({ bind: a + 'projectTypeList', multi: true, rerender: true, chips: true, aria: 'Project types', options: opts(PROJECT_TYPES) }) + otherBox(a + 'projectTypeList', a + 'projectTypesOther', 'Add others, separated by commas'), { optional: true }) +
-      q('Main documentation tools', 'Pick all that apply.', group({ bind: a + 'toolList', multi: true, rerender: true, chips: true, aria: 'Documentation tools', options: opts(TOOLS) }) + otherBox(a + 'toolList', a + 'toolsOther', 'Add others, separated by commas'), { optional: true }) +
-      q('Estimate documentation time per', 'Pick whichever is easier to estimate. We’ll ask in the same unit at the end.', group({ bind: w + 'hoursUnit', rerender: true, aria: 'Time unit', options: [{ v: 'week', l: 'Week' }, { v: 'month', l: 'Month' }] })) +
-      '<div data-derived="hours">' + hoursHtml() + '</div>' +
-      q('Share of a typical project spent on documentation', '', range(w + 'docShare'), { optional: true }) + '</div>';
-  } },
-  { id: 'steps', nav: 'Your steps', title: 'Your documentation steps', sub: 'Tell us the main steps in the order you do them: as a list or in your own words. We compare these with how you work at the end of the program.', body: function () {
-    return '<div class="stack-16">' + group({ bind: 'workflow.stepsMode', rerender: true, aria: 'How to share your steps', options: [{ v: 'list', l: 'List the steps' }, { v: 'text', l: 'Describe in text' }] }) +
-      '<div class="stack-16" data-derived="stepsBody" data-mode="' + (appState.workflow.stepsMode === 'text' ? 'text' : 'list') + '">' + stepsBodyHtml() + '</div></div>';
-  } },
-  { id: 'goals', nav: 'Goals', title: 'Challenges and goals', sub: 'Last page. Short answers are perfect.', profileSub: 'Short answers are perfect.', body: function () {
-    var c = 'workflow.challenges.';
-    return '<div class="wiz-grid">' +
-      q('Which step takes the most time?', 'Pick one of your steps, or describe it.', '<div data-derived="stepPick" data-bind-target="' + c + 'mostTimeStep">' + stepPickHtml(c + 'mostTimeStep') + '</div>' + field({ bind: c + 'mostTimeNote', placeholder: 'Anything to add?' }), { optional: true }) +
-      q('Which step is the most frustrating, and why?', '', '<div data-derived="stepPick" data-bind-target="' + c + 'frustratingStep">' + stepPickHtml(c + 'frustratingStep') + '</div>' + field({ bind: c + 'frustratingWhy', type: 'textarea', rows: 2, placeholder: 'Why is it frustrating?' }), { optional: true }) +
-      q('Do you use AI in documentation today?', '', group({ bind: c + 'aiUse', chips: true, rerender: true, aria: 'AI use today', options: AI_OPTS }) + '<div data-derived="aiNote" data-k="' + esc(appState.workflow.challenges.aiUse || '') + '">' + aiNoteHtml() + '</div>', { optional: true }) +
-      field({ bind: c + 'biggest', label: 'If you could fix one thing about documentation, what would it be?', type: 'textarea', rows: 2, optional: true }) +
-      field({ bind: c + 'halfTime', label: 'If documentation took half the time, what would you spend that time on?', type: 'textarea', rows: 2, optional: true }) +
-      field({ bind: c + 'success', label: 'What would make this program a success for you?', type: 'textarea', rows: 2, optional: true }) + '</div>';
-  } }
+  { id: 'workflow', nav: 'Your workflow', time: 'About 3 minutes', title: 'How did you put together your last drawing set?', profileTitle: 'Your workflow',
+    sub: 'Think of the last set you issued. What work went into producing the drawings? Tick what you did yourself, and tell us a little about each. We’ll ask again later in the program to see what’s changed.',
+    profileSub: 'Your last drawing set, and the work that went into it.', body: workflowPageHtml }
 ];
 function pageCard(pg, asH1) {
   return '<section class="card stack"><div class="stack-8"><' + (asH1 ? 'h1 class="h1"' : 'h2 class="h2"') + '>' + esc(pg.title) + '</' + (asH1 ? 'h1' : 'h2') + '><p class="muted">' + esc(!asH1 && pg.profileSub ? pg.profileSub : pg.sub) + '</p></div>' + pg.body() + '</section>';
 }
-var PROFILE_TABS = [{ id: 'profile', label: 'Profile', pages: [0, 1] }, { id: 'workflow', label: 'Workflow', pages: [2, 3] }];
+var PROFILE_TABS = [{ id: 'profile', label: 'About you', pages: [0] }, { id: 'workflow', label: 'Your workflow', pages: [1] }];
 /* Read-only summary of each setup page. Each item: [label, value or '' when not answered] */
 function profileSummary(idx) {
-  var a = appState.about, w = appState.workflow, c = w.challenges, u = 'h / ' + hoursPer();
-  function list(arr, other) { var v = (arr || []).filter(function (x) { return x !== 'other'; }); if (filled(other) && (arr || []).indexOf('other') > -1) v.push(other.trim()); return v.join(', '); }
-  function stepName(id) { var st = w.steps.find(function (x) { return x.id === id; }); return st ? st.step : ''; }
-  function both(x, y) { return [x, y].filter(filled).join(' · '); }
+  var a = appState.about, w = appState.workflow;
+  if (idx === 0) return [['Name', a.name], ['Company', a.company], ['Role', a.role === 'other' ? a.roleOther : a.role], ['Team size', filled(a.teamSize) ? a.teamSize + ' people' : ''], ['Teammates also using Glyph', a.teammates]];
   var modeL = { manual: 'Manual', mixed: 'Mixed', automated: 'Automated' }, aiL = { no: 'No AI', some: 'A little AI', yes: 'Uses AI' };
-  var aiUse = (AI_OPTS.find(function (o) { return o.v === c.aiUse; }) || {}).l || '';
-  if (idx === 0) return [['Name', a.name], ['Role', a.role === 'other' ? a.roleOther : a.role], ['Company', a.company], ['Team size', filled(a.teamSize) ? a.teamSize + ' people' : ''], ['Teammates also using Glyph', a.teammates]];
-  if (idx === 1) return [['Project types', list(a.projectTypeList, a.projectTypesOther)], ['Main documentation tools', list(a.toolList, a.toolsOther)],
-    ['Your documentation hours', filled(w.hoursPersonal) ? w.hoursPersonal + ' ' + u : ''], ['Your team in total', filled(w.hoursTeam) ? w.hoursTeam + ' ' + u : ''],
-    ['Share of a typical project spent on documentation', w.docShare != null && w.docShare !== '' ? w.docShare + '%' : '']];
-  if (idx === 2) {
-    if (w.stepsMode === 'text') return [['Your steps, in your words', w.stepsText]];
-    return namedSteps().map(function (st, n) { return ['Step ' + (n + 1), [st.step, st.tools, filled(st.time) ? st.time + ' h per project' : '', modeL[st.mode] || '', aiL[st.ai] || ''].filter(filled).join(' · ')]; });
-  }
-  return [['Takes the most time', both(stepName(c.mostTimeStep), c.mostTimeNote)], ['Most frustrating', both(stepName(c.frustratingStep), c.frustratingWhy)],
-    ['AI in documentation today', both(aiUse, c.aiToday)], ['One thing to fix', c.biggest], ['With half the time, I would…', c.halfTime], ['Success for this program', c.success]];
+  var rows = [['What you last issued', issueLabel()], ['About how many sheets', filled(w.issue.sheets) ? w.issue.sheets + ' sheets' : '']];
+  var ticked = tickedTasks();
+  if (!ticked.length) rows.push(['Tasks you did', '']);
+  ticked.forEach(function (t) { var f = taskF(t.id); rows.push([t.title, [f.tools, filled(f.time) ? f.time + ' h' : '', modeL[f.mode] || '', aiL[f.ai] || ''].filter(filled).join(' · ') || 'Ticked']); });
+  rows.push(['Anything the list misses', w.tasksNote]);
+  return rows;
 }
 function profileCard(idx) {
   var pg = PROFILE_PAGES[idx], editing = ui.profileEdit === idx;
-  var head = '<div class="card-head"><div><h2 class="h2">' + esc(pg.title) + '</h2>' + (editing ? '<p class="body2 muted">Changes save as you type.</p>' : '') + '</div>' +
+  var head = '<div class="card-head"><div><h2 class="h2">' + esc(pg.profileTitle || pg.title) + '</h2>' + (editing ? '<p class="body2 muted">Changes save as you type.</p>' : '') + '</div>' +
     (editing ? '<button type="button" class="btn" data-action="profileDone">' + icon('check') + 'Done</button>'
-             : '<button type="button" class="btn btn-secondary" data-action="profileEdit" data-i="' + idx + '" aria-label="Edit ' + esc(pg.title) + '">' + icon('edit') + 'Edit</button>') + '</div>';
+             : '<button type="button" class="btn btn-secondary" data-action="profileEdit" data-i="' + idx + '" aria-label="Edit ' + esc(pg.profileTitle || pg.title) + '">' + icon('edit') + 'Edit</button>') + '</div>';
   if (editing) return '<section class="card" id="pcard-' + idx + '">' + head + pg.body() + '</section>';
   var rows = profileSummary(idx);
   var body = rows.length ? '<dl class="summary">' + rows.map(function (r) {
@@ -1245,16 +1571,16 @@ function viewProfile() {
     tabs + '<div class="stack" id="ppanel" role="tabpanel" aria-labelledby="ptab-' + cur.id + '">' + cur.pages.map(profileCard).join('') + '</div><div id="banners"></div>';
 }
 
-/* First-time setup: four short pages after sign-up, then the workspace opens */
+/* First-time setup: two short pages after sign-up, then the workspace opens */
 /* Setup is shown only to new participants, right after they create a profile. Returning
    participants who log in never see it (setupSkipped), even if they left it unfinished. */
 function onboarded() { var p = appState.progress; return !!p.onboardedAt || !!p.setupSkipped || !!(p.setupDone.about && p.setupDone.workflow); }
 function viewSetup() {
   var p = appState.progress, step = Math.min(p.onboardStep || 0, PROFILE_PAGES.length - 1), pg = PROFILE_PAGES[step], last = step === PROFILE_PAGES.length - 1;
   var nav = '<nav class="wz-steps" aria-label="Setup steps">' + PROFILE_PAGES.map(function (x, i) {
-    return '<button type="button" class="wz-st' + (i < step ? ' done' : '') + '" data-action="wGo" data-i="' + i + '"' + (i === step ? ' aria-current="step"' : '') + (i > (p.onboardMax || 0) ? ' disabled' : '') + '><span class="wz-n tnum">' + (i < step ? icon('check') : i + 1) + '</span><span class="t">' + esc(x.nav) + '</span></button>';
+    return '<button type="button" class="wz-st' + (i < step ? ' done' : '') + '" data-action="wGo" data-i="' + i + '"' + (i === step ? ' aria-current="step"' : '') + (i > (p.onboardMax || 0) ? ' disabled' : '') + '><span class="wz-n tnum">' + (i < step ? icon('check') : i + 1) + '</span><span class="wz-txt"><span class="t">' + esc(x.nav) + '</span><span class="wz-time">' + esc(x.time || '') + '</span></span></button>';
   }).join('') + '</nav>';
-  var intro = step === 0 ? '<div class="banner info">' + icon('info') + '<span><b>Welcome to the ' + esc(CONFIG.programName) + ' diary.</b> Four short pages, about 5 minutes. Your answers save as you go, and you can change them anytime in About you and Your workflow.</span></div>' : '';
+  var intro = step === 0 ? '<div class="banner info">' + icon('info') + '<span><b>Welcome to the ' + esc(CONFIG.programName) + ' diary.</b> Two short pages, about 4 minutes. Your answers save as you go, and you can change them anytime under Profile.</span></div>' : '';
   var back = step > 0 ? '<button type="button" class="btn btn-secondary btn-lg" data-action="wBack">Back</button>' : '<span></span>';
   var fwd = '<button type="button" class="btn btn-lg" data-action="' + (last ? 'wFinish' : 'wNext') + '">' + (last ? icon('check') + 'Finish setup' : 'Continue' + icon('arrow')) + '</button>';
   return '<div class="wizard"><header class="stack-16"><p class="overline">Set up your diary · Step ' + (step + 1) + ' of ' + PROFILE_PAGES.length + '</p>' + nav + '</header>' + intro +
@@ -1264,9 +1590,9 @@ function wValidate(step) {
   var e = {}, a = appState.about;
   if (step === 0) {
     if (!filled(a.name)) e.name = 'Please tell us your name.';
+    if (!filled(a.company)) e.company = 'Please tell us where you work.';
     if (!filled(a.role) || (a.role === 'other' && !filled(a.roleOther))) e.role = a.role === 'other' ? 'Type your role.' : 'Pick one, or choose Other.';
   }
-  if (step === 2 && !stepsGiven()) e.steps = appState.workflow.stepsMode === 'text' ? 'Write a few lines about your steps.' : 'Name at least one step. Rough is fine.';
   ui.wizErrors = e;
   return !Object.keys(e).length;
 }
@@ -1275,12 +1601,6 @@ function wShowErrors() {
   var el = document.querySelector('.wizard .invalid, .wizard .field-error');
   if (el) { el.scrollIntoView({ block: 'center' }); if (el.focus && el.classList.contains('invalid')) el.focus(); }
 }
-function stepPickHtml(bind) {
-  var steps = namedSteps();
-  if (!steps.length) return '';   // no listed steps: the text box below is enough
-  return group({ bind: bind, chips: true, aria: 'Pick a step', options: steps.map(function (s) { return { v: s.id, l: s.step }; }) });
-}
-
 /* -------------------------------- Entry form ------------------------------ */
 /* One comparison per entry, stored in `speed` (older values are mapped in prepareState) */
 var COMPARE_OPTS = [{ v: 'same', l: 'About the same' }, { v: 'worse', l: 'Worse' }, { v: 'better', l: 'Better' }, { v: 'na', l: 'Can’t be compared' }];
@@ -1343,7 +1663,7 @@ function viewEntries() {
     CONFIG.entryTypes.map(function (t) { return '<button type="button" class="fchip" data-action="filterType" data-v="' + t.id + '" aria-pressed="' + (ui.filterType === t.id) + '"><span class="tdot dot-' + t.id + '"></span>' + esc(t.label) + ' <span class="n tnum">' + (counts[t.id] || 0) + '</span></button>'; }).join('') + '</div>' +
     '</div>';
   var list = shown.length ? shown.map(entryCard).join('') : '<div class="card empty">' + icon('note') + (all.length ? '<p class="h4">No entries match these filters.</p><button type="button" class="btn btn-ghost" data-action="clearFilters">Show all entries</button>' : '<p class="h4">No entries yet</p><p class="body2">Your entries will appear here, newest first.</p>') + '</div>';
-  return '<header class="page-head"><p class="overline">Diary</p><h1 class="h1">All entries</h1><p class="muted">Add a new entry whenever something stands out, and look back at everything you have shared.</p></header>' +
+  return '<header class="page-head"><p class="overline">Diary</p><h1 class="h1">All entries</h1><p class="muted">Once a week is enough. Add more whenever something stands out, and look back at everything you have shared.</p></header>' +
     composer + '<section class="stack-16" aria-label="Your entries"><div class="entries-head"><h2 class="h2">Your entries</h2>' +
     (shown.length > 1 ? '<button type="button" class="btn btn-ghost" data-action="toggleAllEntries">' + (shown.every(function (e) { return ui.openEntries[e.id]; }) ? 'Collapse all' : 'Expand all') + '</button>' : '') + '</div>' + filters + '<div class="entries">' + list + '</div></section><div id="banners"></div>';
 }
@@ -1390,7 +1710,7 @@ function viewAuth() {
       err + '<button type="submit" class="btn btn-lg btn-block' + (a.busy ? ' is-busy' : '') + '"' + (a.busy ? ' aria-busy="true"' : '') + '>' + (a.busy ? '<span class="btn-spinner" aria-hidden="true"></span>Creating your profile…' : 'Create profile') + '</button>' + (a.busy ? '<p class="caption busy-note" role="status">Setting up your private diary. This takes a few seconds.</p>' : '') + '</form>'
     : '<form class="stack-16" id="auth-form" data-mode="login" novalidate>' + userField + pwField +
       err + '<button type="submit" class="btn btn-lg btn-block' + (a.busy ? ' is-busy' : '') + '"' + (a.busy ? ' aria-busy="true"' : '') + '>' + (a.busy ? '<span class="btn-spinner" aria-hidden="true"></span>Logging in…' : 'Log in') + '</button>' +
-      '<p class="caption">Forgot your username? Contact the program team.</p></form>';
+      '<p class="caption">Forgot your username? Email Nick Duch at <a href="mailto:nick.duch@chaos.com">nick.duch@chaos.com</a>.</p></form>';
   var preview = '';
   return '<div class="auth-stage"' + bgStyle + '><section class="auth' + (preview ? ' has-preview' : '') + (reg ? ' is-register' : '') + '"><div class="auth-panel">' + head + setup + notice + toggle + form + preview +
     '<p class="caption auth-privacy">' + icon('lock').replace('<svg', '<svg style="width:12px;height:12px;vertical-align:-2px"') + ' Your diary is private to your profile. Participants never see each other\'s names or entries.</p></div></section></div>';
@@ -1494,7 +1814,7 @@ function renderMain(keepScroll) {
   var optFocus = ae && ae.dataset && ae.dataset.opt != null && ae.closest('[data-group]') ? { bind: ae.closest('[data-group]').dataset.bind, opt: ae.dataset.opt } : null;
   try { s0 = ae.selectionStart; s1 = ae.selectionEnd; } catch (e) {}
   var y = window.scrollY, panelBody = document.querySelector('.panel-body'), py = panelBody ? panelBody.scrollTop : 0;
-  main.innerHTML = ui.route === 'setup' ? viewSetup() : ui.route === 'overview' ? viewOverview() : ui.route === 'profile' ? viewProfile() : viewEntries();
+  main.innerHTML = ui.route === 'setup' ? viewSetup() : ui.route === 'overview' ? viewOverview() : ui.route === 'profile' ? viewProfile() : ui.route === 'roadmap' ? viewRoadmap() : viewEntries();
   renderBanners(); hydrateImages();
   if (fid) { var el = document.getElementById(fid); if (el) { el.focus({ preventScroll: true }); try { if (s0 != null) el.setSelectionRange(s0, s1); } catch (e) {} } }
   else if (optFocus) refocusOpt(optFocus);
@@ -1519,10 +1839,7 @@ var DERIVED = {
     if (on && el.innerHTML.trim()) return null;
     return on ? field({ bind: el.dataset.other, placeholder: el.dataset.ph }) : '';
   },
-  hours: function () { return hoursHtml(); },
-  aiNote: function (el) { var k = appState.workflow.challenges.aiUse || ''; return el.dataset.k === k ? null : (el.dataset.k = k, aiNoteHtml()); },
-  stepsBody: function (el) { var mode = appState.workflow.stepsMode === 'text' ? 'text' : 'list'; return el.dataset.mode === mode ? null : (el.dataset.mode = mode, stepsBodyHtml()); },
-  stepPick: function (el) { return stepPickHtml(el.dataset.bindTarget); },
+  taskCount: function () { return esc(taskCountText()); },
   asks: function () { return asksHtml(); }
 };
 function refreshDerived() {
@@ -1540,7 +1857,7 @@ function refreshDerived() {
 function renderAll() { renderHeader(); renderTabs(); renderMain(); renderFooter(); }
 
 /* --------------------------------- Routing -------------------------------- */
-var PAGES = ['overview', 'profile', 'entries'];
+var PAGES = ['overview', 'profile', 'entries', 'roadmap'];
 function defaultRoute() { return 'entries'; }
 function routeFromHash() {
   if (!onboarded()) return 'setup';   // first-time setup comes before the workspace
@@ -1798,12 +2115,43 @@ var ACTIONS = {
     renderMain(true);
   },
   clearFilters: function () { ui.filterType = 'all'; ui.filterDate = 'all'; ui.dateFrom = ''; ui.dateTo = ''; renderMain(true); },
-  addStep: function () { var s = newStep(); appState.workflow.steps.push(s); if (ui.wizErrors) delete ui.wizErrors.steps; touch(); renderMain(true); focusSoon(idFor('workflow.steps#' + s.id + '.step')); },
-  removeStep: function (el) { appState.workflow.steps = appState.workflow.steps.filter(function (s) { return s.id !== el.dataset.id; }); touch(); renderMain(true); },
-  moveStep: function (el) {
-    var a = appState.workflow.steps, i = a.findIndex(function (s) { return s.id === el.dataset.id; }), j = i + Number(el.dataset.dir);
-    if (i < 0 || j < 0 || j >= a.length) return; var t = a[i]; a[i] = a[j]; a[j] = t; touch(); renderMain(true);
-    var b = document.querySelector('[data-action="moveStep"][data-id="' + el.dataset.id + '"][data-dir="' + el.dataset.dir + '"]'); if (b && !b.disabled) b.focus({ preventScroll: true });
+  goProfileEdit: function (el) {
+    var i = Number(el.dataset.i);
+    ui.profileTab = el.dataset.tab;
+    try { history.pushState(null, '', '#profile'); } catch (e) { location.hash = 'profile'; return; }
+    applyRoute();
+    ui.profileEdit = i; renderMain();
+    var c = document.getElementById('pcard-' + i);
+    if (c) { c.scrollIntoView({ block: 'start' }); var f = c.querySelector('input, textarea, [data-opt]'); if (f) f.focus({ preventScroll: true }); }
+  },
+  rmOpenNote: function (el) { rmUi.openNotes = {}; rmUi.openNotes[el.dataset.id] = true; rmRenderBoard(); var t = document.getElementById('rmnote-' + el.dataset.id); if (t) t.focus(); },
+  rmStartAdd: function (el) { rmUi.adding = el.dataset.col; rmRenderBoard(); var t = document.getElementById('rm-add-title'); if (t) t.focus(); },
+  rmCancelAdd: function () { var c = rmUi.adding; rmUi.adding = null; rmUi.addDraft = { title: '', note: '' }; rmRenderBoard(); rmRefocus('add:' + c); },
+  rmRemoveAdded: function (el) {
+    var id = el.dataset.id, st = rmState(), c = rmColOf(id);
+    st.added = st.added.filter(function (x) { return x.id !== id; });
+    RM_COLUMNS.forEach(function (col) { st.order[col.id] = st.order[col.id].filter(function (x) { return x !== id; }); });
+    delete st.notes[id];
+    rmSave(); rmRenderBoard(); rmSay('Removed'); rmRefocus('add:' + c);
+  },
+  rmReset: function () {
+    if (!rmUi.resetArm) { rmUi.resetArm = true; renderMain(true); setTimeout(function () { if (rmUi.resetArm) { rmUi.resetArm = false; if (ui.route === 'roadmap') renderMain(true); } }, 4000); return; }
+    rmUi.resetArm = false; rmUi.openNotes = {}; rmUi.adding = null; rmUi.addDraft = { title: '', note: '' };
+    appState.roadmap = rmBlank(); rmSave(); renderMain(true); toast('Back to our order');
+  },
+  startAddTask: function () { ui.addingTask = true; ui.addTaskErr = null; renderMain(true); focusSoon('new-task'); },
+  cancelAddTask: function () { ui.addingTask = false; ui.addTaskErr = null; renderMain(true); },
+  addTask: function () {
+    var inp = document.getElementById('new-task'), t = inp ? inp.value.trim() : '';
+    if (!t) { ui.addTaskErr = 'Give the task a short name.'; renderMain(true); focusSoon('new-task'); return; }
+    var id = 'c' + uid(), tk = appState.workflow.tasks;
+    tk.custom.push({ id: id, title: t.slice(0, 80) }); tk.on[id] = true; taskF(id);
+    ui.addingTask = false; ui.addTaskErr = null; touch(); renderMain(true); focusSoon(idFor('workflow.tasks.f.' + id + '.tools')); toast('Task added and ticked');
+  },
+  removeTask: function (el) {
+    var id = el.dataset.id, tk = appState.workflow.tasks;
+    tk.custom = tk.custom.filter(function (c) { return c.id !== id; }); delete tk.on[id]; delete tk.f[id];
+    touch(); renderMain(true); toast('Task removed');
   },
   exportData: function () {
     var blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
@@ -1831,7 +2179,11 @@ document.addEventListener('input', function (e) {
 });
 document.addEventListener('change', function (e) {
   var el = e.target;
-  if (el.dataset && el.dataset.kind === 'checkbox') { setPath(el.dataset.bind, el.checked); touch(); return; }
+  if (el.dataset && el.dataset.kind === 'checkbox') {
+    setPath(el.dataset.bind, el.checked);
+    if (el.hasAttribute('data-rerender')) { touch(); renderMain(true); var again = document.getElementById(el.id); if (again) again.focus({ preventScroll: true }); return; }
+    touch(); return;
+  }
   if (el.dataset && el.dataset.imagesFor) { addImages(el.dataset.imagesFor, el.files); el.value = ''; }
   if (el.dataset && el.dataset.filterDate) { ui[el.dataset.filterDate] = el.value; renderMain(true); }
 });
@@ -1852,6 +2204,8 @@ document.addEventListener('click', function (e) {
   if (act && ACTIONS[act.dataset.action]) { e.preventDefault(); ACTIONS[act.dataset.action](act, e); return; }
 });
 document.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' && e.target.id === 'new-task') { e.preventDefault(); ACTIONS.addTask(); return; }
+  if (e.key === 'Escape' && e.target.id === 'new-task') { e.preventDefault(); ACTIONS.cancelAddTask(); return; }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('dropzone')) { e.preventDefault(); var f = e.target.querySelector('input[type=file]'); if (f) f.click(); }
 });
 document.addEventListener('dragover', function (e) { var z = e.target.closest && e.target.closest('[data-drop-for]'); if (z) { e.preventDefault(); z.classList.add('over'); } });
