@@ -692,7 +692,7 @@ function projBlock(){
    <div class="pgrp" data-g="all" ${nA?'':'hidden'}><div class="lbl">All projects</div>${all.map(row).join('')}</div>
    <div class="pnone" ${nR+nA?'hidden':''}>No projects match “<span class="pqv">${esc(S.projQ)}</span>”</div></div>
    </div>`}
-  return `<div class="blk lockable ${locked?'locked':''}"><div class="blk-h">Project <span class="ptw ${S.projTip?'pin':''}"><button class="ptip-i" data-a="projtip" aria-label="About projects" aria-describedby="ptip" aria-expanded="${S.projTip}">${I('info')}</button><span class="ptip" id="ptip" role="tooltip"><span>Organize your AI-generated assets and track credit usage by project.</span><span>Choose any of your existing projects or create new in Cloud Collaboration.</span><button class="ptip-btn" data-a="cloudcollab">${I('plus')}Create project</button></span></span><span class="new">New</span></div>
+  return `<div class="blk lockable ${locked?'locked':''}"><div class="blk-h">Project <span class="ptw ${S.projTip?'pin':''}"><button class="ptip-i" data-a="projtip" aria-label="About projects" aria-describedby="ptip" aria-expanded="${S.projTip}">${I('info')}</button><span class="ptip" id="ptip" role="tooltip"><span>Organize your AI-generated assets and track credit usage by project.</span><span>Choose any of your existing projects or create new in Cloud Collaboration.</span></span></span><span class="new">New</span></div>
   <div class="panel" style="padding:10px 12px">${field}${list}</div></div>`;
 }
 function seg(key,opts,cur,tipKey){return `<div class="seg" role="group">${opts.map(o=>`<button data-a="set" data-k="${key}" data-v="${o}" class="${String(cur)===o?'on':''} ${o==='Custom'&&cur!=='Custom'?'dim':''}" ${o==='Custom'?'disabled':''}>${o}</button>`).join('')}</div>`}
@@ -936,7 +936,7 @@ const FLOWS=[
   ['v1 – single model (TRELLIS.2 only)',B({ref:R,settingsOpen:true,settingsV:1}),'settings-v1']]},
  {n:'Assign a project',d:'Pick where assets and credits go before generating.',s:[
   ['Project field – default',B({ref:R}),'project'],
-  ['Project tooltip – Create project',B({ref:R,projTip:true}),'project-tip'],
+  ['Project tooltip',B({ref:R,projTip:true}),'project-tip'],
   ['Select project – dropdown',B({ref:R,projOpen:true}),'project'],
   ['Search projects',B({ref:R,projOpen:true,projQ:'tower',focusQ:true}),'project-search'],
   ['No matching projects',B({ref:R,projOpen:true,projQ:'museum',focusQ:true}),'project-search'],
@@ -990,7 +990,7 @@ const N={
  'settings-lock':{t:'Settings while generating',f:[['AI Model Settings',['Settings are shown read-only while a generation is running.']]]},
  'settings-v1':{t:'Settings – first release',f:[['Model',['We will start with a single model and its name will be exposed - Microsoft TRELLIS.2','The segmented controls (Standard / Advanced) will be added in the future']]]},
  project:{t:'Assign a project',f:[['Assign a project',['Enable users to select a project before generating a material, ensuring assets are automatically organized in Cloud Collaboration and credits are charged to the correct project budget.']]],b:['Click or tab into the Project field: it shows “Search project” and filters as you type.','Click an option or press Enter to select it; the list closes right away. ↑/↓ move through the options.']},
- 'project-tip':{t:'Project tooltip',f:[['Tooltip / Project',['Organize your AI-generated assets and track credit usage by project.','Choose any of your existing projects or create new in Cloud Collaboration.','+ Create project (link)']]],b:['Hover or focus the info icon; the tooltip stays open while the pointer is over it. Click the icon to pin it.','Create project links out to Cloud Collaboration, where projects are created.']},
+ 'project-tip':{t:'Project tooltip',f:[['Tooltip / Project',['Organize your AI-generated assets and track credit usage by project.','Choose any of your existing projects or create new in Cloud Collaboration.']]],b:['Hover or focus the info icon; the tooltip stays open while the pointer is over it. Click the icon to pin it.']},
  'project-search':{t:'Search projects',f:[['Assign a project',['Enable users to select a project before generating a material, ensuring assets are automatically organized in Cloud Collaboration and credits are charged to the correct project budget.']]],b:['Type straight into the Project field: suggestions filter and highlight the match as you type.','Enter selects the first match, ↓ moves into the list, Esc closes without changing the project.','Creating projects is not offered here (removed from this prototype).']},
  preview:{t:'Preview options',f:[['AI Models',['Preview options']]],b:['Switch Texture / Geometry / Wireframe from the Preview menu.']},
  viewport:{t:'Viewport controls',f:[['Viewport controls',['Tooltips appear when hovering over the icon buttons below the Rate icon - Viewport controls and Reset viewport.','Clicking the Viewport controls icon opens a popover displaying details about the viewport controls.','The Viewport controls and Reset viewport icons are available in both the AI Models and AI Materials tabs']]]},
