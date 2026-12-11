@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 3D Model Generation Prototype</title>
+<title>Cosmos - AI Asset Generation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -107,8 +107,8 @@ button{font:inherit;color:inherit}
 <style>
 /* ---------- app tokens (Cosmos) ---------- */
 #device{position:relative;font-family:Poppins,sans-serif;font-size:11px;line-height:1.55;color:var(--tx);background:var(--bg);border-radius:8px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45);flex:none;display:flex;flex-direction:column;
- --bg:#272727;--bg2:#1c1c1c;--card:#2c2c2c;--card2:#333;--line:#3b3b3b;--line2:#4a4a4a;--field:#3b3b3b;--tx:#fff;--tx2:#dbdbdb;--mut:#ababab;--mut2:#828282;--segon:#364951;--tabon:#364951;--tabtx:#74d3fc;--acc:#0db5ff;--acc2:#17a2df;--green:#77b22a;--red:#e74549;--modal:#4f4f4f;--ov:rgba(10,10,10,.6);--pv:#2a2a2a;--title:#fff;--titletx:#1c1c1c;--hover:rgba(255,255,255,.06)}
-#device.light{--bg:#fff;--bg2:#f6f6f6;--card:#fafafa;--card2:#f1f1f1;--line:#dbdbdb;--line2:#c8c8c8;--field:#ededed;--tx:#1c1c1c;--tx2:#3b3b3b;--mut:#525252;--mut2:#828282;--segon:#ebf8ff;--tabon:#ebf8ff;--tabtx:#17a2df;--modal:#fff;--ov:rgba(30,30,30,.35);--pv:#f4f4f4;--hover:rgba(0,0,0,.04)}
+ --bg:#272727;--bg2:#1c1c1c;--card:#2c2c2c;--card2:#333;--line:#3b3b3b;--line2:#4a4a4a;--field:#3b3b3b;--tx:#fff;--tx2:#dbdbdb;--mut:#ababab;--mut2:#828282;--segon:#364951;--tabon:#364951;--tabtx:#74d3fc;--acc:#0db5ff;--acc2:#17a2df;--green:#77b22a;--red:#e74549;--modal:#4f4f4f;--ov:rgba(10,10,10,.6);--pv:#2a2a2a;--title:#fff;--titletx:#1c1c1c;--hover:rgba(255,255,255,.06);--lbl:#ededed}
+#device.light{--bg:#fff;--bg2:#f6f6f6;--card:#fafafa;--card2:#f1f1f1;--line:#dbdbdb;--line2:#c8c8c8;--field:#ededed;--tx:#1c1c1c;--tx2:#3b3b3b;--mut:#525252;--mut2:#828282;--segon:#ebf8ff;--tabon:#ebf8ff;--tabtx:#17a2df;--modal:#fff;--ov:rgba(30,30,30,.35);--pv:#f4f4f4;--hover:rgba(0,0,0,.04);--lbl:#1c1c1c}
 #device.compact{width:480px;height:min(1072px,calc(100vh - 72px))}
 #device.compact.narrow{width:278px}
 #device.wide{width:min(1600px,100%);height:min(980px,calc(100vh - 72px))}
@@ -206,8 +206,8 @@ button{font:inherit;color:inherit}
 .vp{border:1px solid var(--line);border-radius:4px;background:var(--pv);position:relative}
 .vp-stage{height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.07),transparent 55%)}
 #device.light .vp-stage{background:radial-gradient(circle at 50% 42%,#fff,transparent 60%)}
-.vp-text{text-align:center;color:var(--tx);max-width:260px;margin-top:12px}
-.cube{width:132px;height:150px}
+.vp-text{text-align:center;color:var(--tx);max-width:213px;margin-top:20px}
+.cube{width:132px;height:160px;overflow:visible;flex:none}
 .pv-img{width:300px;height:300px;object-fit:contain;cursor:grab;user-select:none;-webkit-user-drag:none;transition:transform .25s}
 .pv-img.drag{transition:none;cursor:grabbing}
 .vp-icons{position:absolute;right:10px;top:10px;display:grid;gap:8px;z-index:2}
@@ -227,7 +227,8 @@ button{font:inherit;color:inherit}
 .st.done .dot{color:var(--acc)}
 .st-line{width:14px;height:1px;background:var(--line2)}
 .blk{margin-top:16px}
-.blk-h{display:flex;align-items:center;gap:6px;font-weight:700;padding:0 12px 6px;font-size:11px}
+.blk-h{display:flex;align-items:center;gap:6px;font-weight:700;padding:0 12px 6px;font-size:11px;line-height:1.55;color:var(--mut)}
+.blk-h .tipi{display:flex;color:#828282;margin-left:-2px}
 .blk-h .right{margin-left:auto;font-weight:400}
 .drop{border:1px dashed var(--line2);border-radius:4px;display:flex;align-items:center;gap:14px;padding:10px 12px;min-height:56px;width:100%;text-align:left;color:var(--tx)}
 .drop.over{border-color:var(--acc);background:rgba(13,181,255,.06)}
@@ -239,12 +240,18 @@ button{font:inherit;color:inherit}
 .file .ok{color:var(--green)}
 .file .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file .size{white-space:nowrap}
 .panel{border:1px solid var(--line);border-radius:4px}
-.panel-h{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;font-weight:700;width:100%;color:var(--tx)}
-.chevb{width:16px;height:16px;border-radius:50%;background:var(--line2);display:grid;place-items:center}
+.panel-h{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;font-weight:700;width:100%;color:var(--mut);font-size:11px;line-height:1.55}
+.chevb{width:18px;height:18px;border-radius:50%;background:var(--line);color:var(--tx);display:grid;place-items:center}
 .chevb .i{width:11px!important;height:11px!important}
 .panel-b{padding:2px 12px 12px;display:grid;gap:12px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.row>label{font-weight:700;display:flex;align-items:center;gap:5px}
+.row>label{font-weight:700;display:flex;align-items:center;gap:5px;color:var(--lbl)}
+.row>label .tipi{display:flex;color:var(--lbl)}
+.sw{width:28px;height:16px;box-sizing:border-box;border-radius:8px;background:var(--line2);padding:2px;display:flex;justify-content:flex-start;flex:none}
+.sw.on{background:var(--acc);justify-content:flex-end}
+.sw i{width:12px;height:12px;border-radius:50%;background:#ababab;display:block}
+.sw.on i{background:#1c1c1c}
+.lockable.locked .sw{background:#6b6b6b}.lockable.locked .sw i{background:#3b3b3b}
 .row>label .i{width:12px!important;height:12px!important;color:var(--mut)}
 .divl{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:10.5px}
 .divl::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -262,6 +269,8 @@ button{font:inherit;color:inherit}
 .lockable.locked{opacity:.55;pointer-events:none}
 .proj{display:flex;align-items:center;gap:10px;height:28px;border-radius:3px;background:var(--field);padding:0 10px;width:100%;color:var(--tx);text-align:left}
 .proj.open{box-shadow:inset 0 0 0 1px var(--acc)}
+.proj.err:not(.open){box-shadow:inset 0 0 0 1px var(--red)}
+.perr{color:var(--red);font-size:11px;line-height:1.55;margin-top:2px}
 .proj .chev{margin-left:auto}
 .pmenu{background:var(--card2);border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.35);margin-top:2px;padding:4px 0}
 .pmenu .lbl{color:var(--mut);padding:6px 10px;font-size:10.5px}
@@ -269,6 +278,11 @@ button{font:inherit;color:inherit}
 .pmenu button:hover{background:var(--hover)}
 .pmenu button.on{background:var(--hover)}
 .pmenu .ck{margin-left:auto;color:var(--acc)}
+.pmenu .insuf{display:none;margin-left:auto;align-items:center;color:var(--red);white-space:nowrap}
+.pmenu .insuf+.ck{margin-left:6px}
+.insuf-i{width:18px;height:18px;display:grid;place-items:center}
+.pmenu button:hover .insuf,.pmenu button:focus-visible .insuf,.pmenu button.hl .insuf{display:inline-flex}
+.pmenu button.hl{background:var(--hover)}
 .pmenu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 .proj{cursor:pointer}.proj input{flex:1;border:0;background:none;color:var(--tx);font:inherit;font-size:11px;height:100%;padding:0;cursor:pointer;text-overflow:ellipsis}
 .proj.open input{cursor:text}.proj{position:relative}.proj:not(.open) input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
@@ -277,7 +291,7 @@ button{font:inherit;color:inherit}
 .proj:focus-within{box-shadow:inset 0 0 0 1px var(--acc)}
 .proj .pdef{white-space:nowrap}.proj .chev{width:20px;height:20px;margin-left:auto}
 .ptw{position:relative;display:inline-flex}
-.ptip-i{display:grid;place-items:center;color:var(--mut);width:16px;height:16px;border-radius:50%}
+.ptip-i{display:grid;place-items:center;color:#828282;width:12px;height:16px;margin-left:-2px;border-radius:50%}
 .ptip-i .i{width:12px!important;height:12px!important}
 .ptw:hover .ptip-i,.ptw.pin .ptip-i{color:var(--tx)}
 .ptip{position:absolute;left:-10px;bottom:calc(100% + 6px);z-index:25;width:210px;display:none;flex-direction:column;gap:10px;align-items:flex-start;background:#3b3b3b;color:#fff;font-weight:400;font-size:9.75px;line-height:1.55;padding:5px 10px 7px;border-radius:4px;box-shadow:0 4px 15px rgba(28,28,28,.25)}
@@ -323,9 +337,9 @@ button{font:inherit;color:inherit}
 .wgrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,32%,360px);gap:22px;align-items:start}
 .wgen .vp-stage{height:clamp(380px,58vh,560px)}
 .wgen .pv-img{width:min(460px,90%);height:auto;aspect-ratio:1}
-.wgen .cube{width:190px;height:216px}
+.wgen .cube{width:190px;height:230px}
 .wgen .blk:first-child{margin-top:0}
-.wgen .blk-h{padding:0 0 6px;font-weight:400;color:var(--tx2)}
+.wgen .blk-h{padding:0 0 6px}
 .wgen .cta{position:static;background:none;padding:14px 0 0;margin:0}
 .ctabar{position:absolute;left:0;right:0;z-index:30;pointer-events:none;transition:bottom .2s}
 .ctabar .cta{position:static;margin:0;padding:26px 0 14px;background:linear-gradient(transparent,var(--bg) 50%);pointer-events:none}
@@ -352,7 +366,7 @@ button{font:inherit;color:inherit}
 .narrow .seg button{padding:2px 7px}
 .narrow .vp-stage{height:220px}
 .narrow .pv-img{width:220px;height:220px}
-.narrow .cube{width:100px;height:114px}
+.narrow .cube{width:100px;height:121px}
 .narrow .file span.size{display:none}
 .narrow .pill{width:120px}
 .narrow .stepper{transform:scale(.85)}
@@ -532,6 +546,12 @@ const AI_CUBE=`<svg class="i ai16" viewBox="0 0 16 16" aria-hidden="true"><path 
 const LOGO_SVG=`<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M24 0H0V24H24V0Z" fill="#714AB5"/><path d="M12.0002 3.99991C7.58018 3.99991 4.00018 7.57991 4.00018 11.9999C4.00018 16.1599 7.18018 19.5799 11.2402 19.9599C11.2202 19.7899 11.2102 19.6099 11.2102 19.4399C11.2102 16.9199 13.2502 14.8799 15.7702 14.8799C16.9702 14.8799 18.0602 15.3399 18.8702 16.0999C19.5902 14.8999 20.0002 13.4999 20.0002 12.0099C20.0002 7.57991 16.4202 3.99991 12.0002 3.99991ZM9.18018 14.3399C7.71018 14.3399 6.51018 13.1499 6.51018 11.6699C6.51018 10.1899 7.70018 8.99991 9.18018 8.99991C10.6502 8.99991 11.8502 10.1899 11.8502 11.6699C11.8502 13.1499 10.6502 14.3399 9.18018 14.3399ZM13.4402 8.42991C12.6702 8.42991 12.0502 7.80991 12.0502 7.03991C12.0502 6.26991 12.6702 5.64991 13.4402 5.64991C14.2102 5.64991 14.8302 6.26991 14.8302 7.03991C14.8202 7.80991 14.2002 8.42991 13.4402 8.42991Z" fill="#EDEDED"/></svg>`;
 const CREDIT_TAG=`<span class="credtag" title="Your credit balance"><svg class="coin" viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M10.4212 6.56367C10.4212 8.69391 8.69431 10.4208 6.56407 10.4208M2.70693 6.56367C2.70693 4.43343 4.43383 2.70653 6.56407 2.70653M6.5332 0.533325C9.84691 0.533325 12.5332 3.21962 12.5332 6.53332C12.5332 9.84703 9.84691 12.5333 6.5332 12.5333C3.21949 12.5333 0.533203 9.84703 0.533203 6.53333C0.533203 3.21962 3.21949 0.533325 6.5332 0.533325Z" fill="none" stroke="currentColor" stroke-width="1.06667"/></svg><b>28 Credits</b></span>`;
 const LOGO=`<span class="logo">${LOGO_SVG}</span>`;
+// Use case: Insufficient credit balance per project (Figma AI 3D Model Generation, Section 1)
+const INSUF=['Garden Park'];
+const projErr=()=>INSUF.includes(S.project);
+const COIN_R=`<span class="insuf-i"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.75999 5.97471C2.75999 4.19951 4.19908 2.76043 5.97428 2.76043M9.18856 5.97471C9.18856 7.74991 7.74948 9.189 5.97428 9.189M6 11C3.23858 11 1 8.76142 1 6C1 3.23858 3.23858 1 6 1C8.76142 1 11 3.23858 11 6C11 8.76142 8.76142 11 6 11Z" stroke="currentColor" stroke-linecap="round"/></svg></span>`;
+// Info icon from Figma (Icon / Outline / Action / Info), 12px
+const INFO12=`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex:none"><path d="M5 5H6.09091V8.5M6.09091 8.5H5M6.09091 8.5H7M6 3.5H6.005M11 6C11 8.76142 8.76142 11 6 11C3.23858 11 1 8.76142 1 6C1 3.23858 3.23858 1 6 1C8.76142 1 11 3.23858 11 6Z"/></svg>`;
 const BRAND=`<svg class="brandsvg" viewBox="0 0 148 46" width="148" height="46" role="img" aria-label="Chaos Cosmos"><path d="M46.0103 0H0V46H46.0103V0Z" fill="#714AB5"/><path d="M23.0048 7.66647C14.5312 7.66647 7.66797 14.5281 7.66797 22.9998C7.66797 30.9731 13.7643 37.5281 21.5478 38.2565C21.5094 37.9306 21.4902 37.5856 21.4902 37.2598C21.4902 32.4298 25.4011 28.5198 30.2322 28.5198C32.5327 28.5198 34.6224 29.4015 36.1752 30.8581C37.5555 28.5581 38.3415 25.8748 38.3415 23.019C38.3415 14.5281 31.4783 7.66647 23.0048 7.66647ZM17.5985 27.4848C14.7804 27.4848 12.4799 25.204 12.4799 22.3673C12.4799 19.5306 14.7612 17.2498 17.5985 17.2498C20.4167 17.2498 22.7172 19.5306 22.7172 22.3673C22.7172 25.204 20.4167 27.4848 17.5985 27.4848ZM25.7654 16.1573C24.2892 16.1573 23.1006 14.969 23.1006 13.4931C23.1006 12.0173 24.2892 10.829 25.7654 10.829C27.2415 10.829 28.4301 12.0173 28.4301 13.4931C28.411 14.969 27.2224 16.1573 25.7654 16.1573Z" fill="white"/><g fill="currentColor"><path d="M88.6853 10.4652C87.8801 10.3694 87.2091 10.0627 87.2091 9.79438C87.2091 9.37271 87.6692 9.31521 87.9376 9.31521C88.1869 9.31521 88.8003 9.37271 88.8003 9.90938C88.8003 9.94771 88.8387 9.98604 88.877 9.98604H90.6216C90.6599 9.98604 90.6983 9.94771 90.6983 9.90938C90.6983 8.58688 89.5672 7.66688 87.9376 7.66688C86.3464 7.66688 85.177 8.58688 85.177 9.85188C85.177 10.9444 86.5381 11.6919 87.8226 11.8452C88.3977 11.9219 88.7236 12.1902 88.7236 12.401C88.7236 12.746 88.3019 12.9377 87.9185 12.9377C87.7651 12.9377 86.9982 12.8994 86.9982 12.3435C86.9982 12.3052 86.9599 12.2669 86.9216 12.2669H85.1578C85.1195 12.2669 85.0811 12.3052 85.0811 12.3435C85.0811 13.8194 86.4998 14.586 87.9185 14.586C89.3371 14.586 90.7558 13.8194 90.7558 12.3435C90.7558 11.1935 89.7205 10.5802 88.6853 10.4652Z"/><path d="M66.0637 7.66683C65.5461 7.66683 65.0668 7.82016 64.6642 8.14599V4.6385C64.6642 4.60016 64.6259 4.56183 64.5875 4.56183H62.8813C62.843 4.56183 62.8046 4.60016 62.8046 4.6385V14.2793C62.8046 14.3177 62.843 14.356 62.8813 14.356H64.5875C64.6259 14.356 64.6642 14.3177 64.6642 14.2793V11.0977C64.6642 10.2735 65.1052 9.43016 66.0637 9.43016C67.0223 9.43016 67.4632 10.2735 67.4632 11.1168V14.2985C67.4632 14.3368 67.5015 14.3752 67.5399 14.3752H69.2461C69.2844 14.3752 69.3228 14.3368 69.3228 14.2985V11.1168C69.342 9.14266 67.9233 7.66683 66.0637 7.66683Z"/><path d="M75.1316 11.1169C75.1316 12.0369 74.4031 12.8035 73.5021 12.8035C72.601 12.8035 71.8725 12.056 71.8725 11.1169C71.8725 10.1777 72.601 9.43021 73.5021 9.43021C74.4031 9.43021 75.1316 10.1969 75.1316 11.1169ZM73.4637 7.66688C71.5466 7.66688 69.9938 9.21938 69.9938 11.1169C69.9938 13.0144 71.5466 14.5669 73.4637 14.5669C74.0964 14.5669 74.7098 14.241 75.1699 13.6852V14.2985C75.1699 14.3369 75.2083 14.3752 75.2466 14.3752H76.8378C76.8762 14.3752 76.9145 14.3369 76.9145 14.2985V11.1169C76.9337 9.21938 75.3808 7.66688 73.4637 7.66688Z"/><path d="M82.6844 11.1169C82.6844 12.0369 81.9559 12.8035 81.0741 12.8035C80.1922 12.8035 79.4637 12.056 79.4637 11.1169C79.4637 10.1777 80.1922 9.43021 81.0741 9.43021C81.9559 9.43021 82.6844 10.1969 82.6844 11.1169ZM81.0741 7.66688C79.157 7.66688 77.585 9.21938 77.585 11.1169C77.585 13.0144 79.157 14.5669 81.0741 14.5669C82.9911 14.5669 84.5632 13.0144 84.5632 11.1169C84.5632 9.21938 82.9911 7.66688 81.0741 7.66688Z"/><path d="M59.3346 12.6694C58.4527 13.0527 57.3983 12.6119 57.0724 11.6919C56.7848 10.8869 57.1683 9.96687 57.9351 9.60271C58.5102 9.33437 59.1812 9.41104 59.6605 9.77521C59.6988 9.81354 59.7563 9.81354 59.8139 9.79437L61.2517 9.16187C61.3475 9.12354 61.3667 9.00854 61.3092 8.93187C60.3123 7.72437 58.5869 7.30271 57.0916 8.05021C55.5004 8.83604 54.7719 10.7335 55.4237 12.3819C56.133 14.2219 58.2227 15.0652 60.0247 14.2985C61.4626 13.666 62.2677 12.1902 62.076 10.6952C62.0569 10.5994 61.961 10.5419 61.8651 10.5802L60.4273 11.2127C60.3698 11.2319 60.3506 11.2894 60.3315 11.3469C60.274 11.8835 59.9097 12.4202 59.3346 12.6694Z"/><path d="M64.3955 38.7169C59.3152 38.7169 55.2126 34.7685 55.2126 29.9002C55.2126 25.0319 59.3152 21.0835 64.3955 21.0835C68.4022 21.0835 71.8146 23.5369 73.0607 26.9869H68.9773C68.0188 25.4535 66.3317 24.4569 64.3955 24.4569C61.4048 24.4569 58.9701 26.891 58.9701 29.9002C58.9701 32.9094 61.4048 35.3435 64.3955 35.3435C66.3126 35.3435 67.9804 34.366 68.939 32.8519H73.0224C71.7571 36.2635 68.383 38.7169 64.3955 38.7169Z"/><path d="M80.7485 38.7169C76.8759 38.7169 73.7702 35.7077 73.7702 32.0085C73.7702 28.3094 76.8951 25.3002 80.7485 25.3002C84.6019 25.3002 87.7267 28.3094 87.7267 32.0085C87.7267 35.7077 84.6019 38.7169 80.7485 38.7169ZM80.7485 28.4819C78.8314 28.4819 77.2785 30.0535 77.2785 32.0085C77.2785 33.9635 78.8314 35.5352 80.7485 35.5352C82.6656 35.5352 84.2184 33.9635 84.2184 32.0085C84.1993 30.0535 82.6656 28.4819 80.7485 28.4819Z"/><path d="M98.8841 34.3853C98.8841 37.107 96.4493 38.6978 93.7271 38.6978C91.0048 38.6978 88.5701 37.107 88.5701 34.3853H92.0784C92.0784 35.4586 92.9411 35.7461 93.7271 35.7461C94.4939 35.7461 95.3758 35.3436 95.3758 34.5195C95.3758 33.9253 94.6089 33.3886 93.5545 33.2545C91.1006 32.9478 88.7234 31.4528 88.7234 29.4595C88.7234 26.872 91.024 25.2811 93.7462 25.2811C96.4685 25.2811 98.7499 26.872 98.7499 29.5936H95.2416C95.2416 28.5203 94.5131 28.2328 93.7462 28.2328C92.9794 28.2328 92.2509 28.5203 92.2509 29.3636C92.2509 30.1111 93.8037 30.7053 95.1649 30.8586C96.9861 31.0886 98.8841 32.2578 98.8841 34.3853Z"/><path d="M121.851 32.0085V38.3335H118.343V32.0085C118.343 30.0535 117.48 28.501 115.524 28.501C113.588 28.501 112.706 30.0727 112.706 32.0085V38.3335H109.198V32.0085C109.198 30.0535 108.335 28.501 106.38 28.501C104.424 28.501 103.562 30.0727 103.562 32.0085V38.3335H100.073V32.0085C100.073 28.3094 102.507 25.3002 106.399 25.3002C108.22 25.3002 109.869 26.1244 110.962 27.4277C112.055 26.1244 113.703 25.3002 115.524 25.3002C119.416 25.3002 121.851 28.3094 121.851 32.0085Z"/><path d="M130.018 38.7169C126.145 38.7169 123.04 35.7077 123.04 32.0085C123.04 28.3094 126.165 25.3002 130.018 25.3002C133.871 25.3002 136.996 28.3094 136.996 32.0085C136.996 35.7077 133.871 38.7169 130.018 38.7169ZM130.018 28.4819C128.101 28.4819 126.548 30.0535 126.548 32.0085C126.548 33.9635 128.101 35.5352 130.018 35.5352C131.935 35.5352 133.488 33.9635 133.488 32.0085C133.488 30.0535 131.935 28.4819 130.018 28.4819Z"/><path d="M148 34.3853C148 37.107 145.565 38.6978 142.843 38.6978C140.121 38.6978 137.686 37.107 137.686 34.3853H141.194C141.194 35.4586 142.057 35.7461 142.843 35.7461C143.61 35.7461 144.492 35.3436 144.492 34.5195C144.492 33.9253 143.725 33.3886 142.67 33.2545C140.217 32.9478 137.839 31.4528 137.839 29.4595C137.839 26.872 140.14 25.2811 142.843 25.2811C145.565 25.2811 147.866 26.872 147.866 29.5936H144.357C144.357 28.5203 143.629 28.2328 142.862 28.2328C142.095 28.2328 141.367 28.5203 141.367 29.3636C141.367 30.1111 142.92 30.7053 144.281 30.8586C146.102 31.0886 148 32.2578 148 34.3853Z"/></g></svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -543,7 +563,7 @@ const T_COUNT=5,T_QUEUE=2500,T_GEN=6500,T_DL=2600;
 
 /* ---------- state ---------- */
 const view0=()=>({view:'generator',src:'local',tab:'models',ref:null,matRef:null,settingsOpen:true,settingsV:2,model:'trellis',preset:'medium',res:'1024',poly:'200K',tex:'2K',hyPoly:'500K',v1tex:'1K',v1poly:'500K',height:'',advOpen:false,fid:7.5,
- matStrength:50,matTex:'1K',project:'AI Generated Assets',projects:['AI Generated Assets','Atrium Hotel Lobby','Harbor View Offices','Lumen Tower','Maple Street Library','Northgate Mall Renovation','Riverside Apartments','Sunshine Residence'],recent:['Atrium Hotel Lobby','Lumen Tower','Harbor View Offices'],projOpen:false,projQ:'',projTip:false,focusQ:false,
+ matStrength:50,matTex:'1K',matRes:'1K',preserve:true,tileable:true,project:'AI Generated Assets',projects:['AI Generated Assets','Atrium Hotel Lobby','Garden Park','Harbor View Offices','Lumen Tower','Maple Street Library','Northgate Mall Renovation','Riverside Apartments','Sunshine Residence'],recent:['Atrium Hotel Lobby','Lumen Tower','Harbor View Offices'],projOpen:false,projQ:'',projTip:false,focusQ:false,
  legal:true,gen:'idle',genTab:'models',count:T_COUNT,t0:0,progress:0,modelReady:false,matReady:false,preview:'Texture',menu:null,dl:'none',saveName:'',
  modal:null,popover:null,rot:0,zoom:1,rotated:false,starred:false,samples:false,matModel:'Sphere',uv:'1x',prev:null,empty:null,assetImg:null,assetName:'',narrow:false,dlToast:false,catMenu:false,starting:false});
 let S=Object.assign({layout:'compact',theme:'dark'},view0());
@@ -657,9 +677,11 @@ function vAsset(){
 }
 function cubeSVG(){
   const L=S.theme==='light';
-  return `<svg class="cube" viewBox="0 0 132 150" aria-hidden="true"><defs><linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${L?'#fff':'#3a3a3a'}"/><stop offset="1" stop-color="${L?'#ececec':'#1f1f1f'}"/></linearGradient></defs>
-  <path d="M66 4 128 38v74L66 146 4 112V38z" fill="url(#cg1)" stroke="${L?'#e2e2e2':'#4a4a4a'}"/><path d="M4 38 66 72l62-34" fill="none" stroke="${L?'#d8d8d8':'#6f6f6f'}" stroke-width="1.5"/><path d="M66 72v74" stroke="${L?'#d8d8d8':'#8a8a8a'}" stroke-width="1.5"/></svg>`;
+  const F=L?'#FFFFFF':'#272727',S0=L?'#BDBDBD':'white',S1=L?'#EDEDED':'#1C1C1C',G=L?'0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0':'0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.15 0';
+  // Empty state preview, from Figma “AI 3D Model Generation” (node 19132:43483)
+  return `<svg class="cube" viewBox="49.7 40.7 132.6 160.3" fill="none" aria-hidden="true"><g filter="url(#filter0_d_19132_43483)"><path d="M182.258 77.7808L115.983 115.043L115.982 200.945L180.568 164.633C181.612 164.046 182.258 162.942 182.258 161.745V77.7808Z" fill="${F}"/><path d="M114.372 41.8401C115.374 41.2836 116.591 41.2836 117.592 41.8401L182.258 77.7808L115.983 115.043L49.7078 77.7809L114.372 41.8401Z" fill="${F}"/><path d="M115.983 115.043L115.982 200.945L51.3964 164.633C50.3527 164.046 49.7067 162.942 49.7067 161.745L49.7078 77.7809L115.983 115.043Z" fill-rule="evenodd" clip-rule="evenodd" fill="${F}"/><mask id="stroke0_19132_43483" fill="white"><path d="M182.258 77.7808L115.983 115.043L115.982 200.945L180.568 164.633C181.612 164.046 182.258 162.942 182.258 161.745V77.7808Z"/><path d="M114.372 41.8401C115.374 41.2836 116.591 41.2836 117.592 41.8401L182.258 77.7808L115.983 115.043L49.7078 77.7809L114.372 41.8401Z"/><path d="M115.983 115.043L115.982 200.945L51.3964 164.633C50.3527 164.046 49.7067 162.942 49.7067 161.745L49.7078 77.7809L115.983 115.043Z" fill-rule="evenodd" clip-rule="evenodd"/></mask><path d="M182.258 77.7808L181.939 77.2142L115.665 114.477L115.983 115.043L116.302 115.61L182.576 78.3474L182.258 77.7808ZM115.983 115.043L115.333 115.043L115.332 200.945L115.982 200.945H116.632L116.633 115.043L115.983 115.043ZM115.983 115.043L116.302 114.477L50.0263 77.2143L49.7078 77.7809L49.3892 78.3475L115.665 115.61L115.983 115.043ZM182.258 77.7808H183.558V77.0161L182.889 76.6445L182.258 77.7808ZM115.982 200.945L115.345 202.078L115.982 202.437L116.619 202.078L115.982 200.945ZM49.7078 77.7809L49.0762 76.6446L48.4078 77.0161L48.4078 77.7809L49.7078 77.7809ZM51.3964 164.633L50.7593 165.766V165.766L51.3964 164.633ZM117.592 41.8401L116.961 42.9763L117.592 41.8401ZM114.372 41.8401L115.004 42.9764L114.372 41.8401ZM180.568 164.633L179.931 163.5V163.5L180.568 164.633ZM115.982 200.945L116.619 202.078L181.205 165.766L180.568 164.633L179.931 163.5L115.345 199.812L115.982 200.945ZM182.258 161.745H183.558V77.7808H182.258H180.958V161.745H182.258ZM117.592 41.8401L116.961 42.9763L181.626 78.9171L182.258 77.7808L182.889 76.6445L118.224 40.7038L117.592 41.8401ZM49.7078 77.7809L50.3393 78.9172L115.004 42.9764L114.372 41.8401L113.741 40.7038L49.0762 76.6446L49.7078 77.7809ZM115.982 200.945L116.619 199.812L52.0335 163.5L51.3964 164.633L50.7593 165.766L115.345 202.078L115.982 200.945ZM49.7067 161.745L51.0067 161.745L51.0078 77.7809L49.7078 77.7809L48.4078 77.7809L48.4067 161.745L49.7067 161.745ZM51.3964 164.633L52.0335 163.5C51.3992 163.143 51.0067 162.472 51.0067 161.745L49.7067 161.745L48.4067 161.745C48.4067 163.412 49.3061 164.949 50.7593 165.766L51.3964 164.633ZM117.592 41.8401L118.224 40.7038C116.83 39.9291 115.135 39.9291 113.741 40.7038L114.372 41.8401L115.004 42.9764C115.612 42.6382 116.352 42.6382 116.961 42.9763L117.592 41.8401ZM180.568 164.633L181.205 165.766C182.658 164.949 183.558 163.412 183.558 161.745H182.258H180.958C180.958 162.472 180.565 163.143 179.931 163.5L180.568 164.633Z" fill="url(#paint0_radial_19132_43483)" fill-opacity="0.6" mask="url(#stroke0_19132_43483)"/></g><defs><filter id="filter0_d_19132_43483" x="-1.52588e-05" y="-0.000358582" width="231.965" height="258.937" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dy="8.28445"/><feGaussianBlur stdDeviation="24.8533"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix type="matrix" values="${G}"/><feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_19132_43483"/><feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_19132_43483" result="shape"/></filter><radialGradient id="paint0_radial_19132_43483" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(115.982 120.945) rotate(90) scale(80 66.2756)"><stop stop-color="${S0}"/><stop offset="1" stop-color="${S1}"/></radialGradient></defs></svg>`;
 }
+
 function stepper(){
   const q=S.gen==='queue',g=S.gen==='generating';
   return `<div class="stepper" aria-live="polite"><span class="st ${q?'on':'done'}"><span class="dot">${q?'<span class="spin v"></span>':I('check')}</span>In queue</span><span class="st-line"></span>
@@ -697,7 +719,7 @@ function viewport(){
 function refBlock(){
   const b=busy();
   const r=S.tab==='models'?S.ref:S.matRef;
-  const head=`<div class="blk-h">Reference image <span data-tip="Use a clear, well-lit photo of a single object on a plain background.">${I(S.tab==='models'?'info':'help')}</span>${S.tab==='materials'?`<span class="right" style="position:relative"><button class="link" data-a="samples">Try these samples</button>${S.samples?`<div class="samples" role="dialog" aria-label="Sample textures"><b>Check which images work best</b><div class="g">${SAMPLES.map(([n,k,g],i)=>`<button data-a="pick" data-v="${i}">${k?`<img src="${IMG[k]}" alt="">`:`<i style="background:${g}"></i>`}${esc(n)}</button>`).join('')}</div></div>`:''}</span>`:''}</div>`;
+  const head=`<div class="blk-h">Reference image<span class="tipi" data-tip="Use a clear, well-lit photo of a single object on a plain background.">${INFO12}</span>${S.tab==='materials'?`<span class="right" style="position:relative"><button class="link" data-a="samples">Try these samples</button>${S.samples?`<div class="samples" role="dialog" aria-label="Sample textures"><b>Check which images work best</b><div class="g">${SAMPLES.map(([n,k,g],i)=>`<button data-a="pick" data-v="${i}">${k?`<img src="${IMG[k]}" alt="">`:`<i style="background:${g}"></i>`}${esc(n)}</button>`).join('')}</div></div>`:''}</span>`:''}</div>`;
   if(!r) return `<div class="blk lockable ${b&&S.genTab===S.tab?'locked':''}">${head}<button class="drop" data-a="upload" id="drop"><span class="plus">${I('plus')}</span><span class="c">Click, drop, or paste to add an image<small>jpg / png / webp</small></span></button></div>`;
   return `<div class="blk">${head}<div class="drop" style="cursor:default"><img class="thumb" src="${r.thumb}" alt=""><span class="file"><span class="ok">${I('check')}</span><span class="nm">${esc(r.name)}</span><span class="muted size">• ${r.size}</span></span>${S.tab==='materials'?`<button class="ibtn" data-tip="Tiling preview" aria-label="Tiling preview">${I('checker')}</button>`:''}<button class="ibtn" data-a="delref" ${b&&S.genTab===S.tab?'disabled':''} data-tip="Remove image" aria-label="Remove image">${I('trash')}</button></div></div>`;
 }
@@ -705,18 +727,19 @@ function projBlock(){
   const locked=busy();
   const all=S.projects, pend=S.project, o=S.projOpen;
   const hl=p=>{const q=S.projQ.trim();if(!q)return esc(p);const i=p.toLowerCase().indexOf(q.toLowerCase());return i<0?esc(p):esc(p.slice(0,i))+'<mark>'+esc(p.slice(i,i+q.length))+'</mark>'+esc(p.slice(i+q.length))};
-  const field=`<div class="proj ${o?'open':''}" data-a="projopen">${I('folder')}<input id="pq" data-in="projQ" role="combobox" aria-expanded="${o}" aria-controls="plist" aria-autocomplete="list" aria-label="Project" autocomplete="off" spellcheck="false"
+  const err=projErr();
+  const field=`<div class="proj ${o?'open':''} ${err?'err':''}" data-a="projopen">${I('folder')}<input id="pq" data-in="projQ" role="combobox" aria-expanded="${o}" aria-controls="plist" aria-autocomplete="list" aria-label="Project" ${err&&!o?'aria-invalid="true" aria-describedby="perr"':''} autocomplete="off" spellcheck="false"
      value="${o?esc(S.projQ):esc(S.project)}" placeholder="${o?'Search project':''}" ${o?'':'readonly'}>${o?'':`<span class="pval" aria-hidden="true">${esc(S.project)}${S.project==='AI Generated Assets'?' <span class="muted">(by default)</span>':''}</span>`}<button class="chev ibtn" data-a="projtoggle" tabindex="-1" aria-label="${o?'Close':'Open'} project list">${I(o?'up':'down')}</button></div>`;
   let list='';
   if(o){const q=S.projQ.trim().toLowerCase(),hit=p=>!q||p.toLowerCase().includes(q);
-   const row=p=>`<button role="option" aria-selected="${pend===p}" data-a="projpick" data-v="${esc(p)}" data-pn="${esc(p.toLowerCase())}" class="${pend===p?'on':''}" ${hit(p)?'':'hidden'}>${I('folder')}<span class="pnm">${hl(p)}</span>${pend===p?`<span class="ck">${I('check')}</span>`:''}</button>`;
+   const row=p=>`<button role="option" aria-selected="${pend===p}" data-a="projpick" data-v="${esc(p)}" data-pn="${esc(p.toLowerCase())}" class="${pend===p?'on':''} ${S.projHl===p?'hl':''}" ${hit(p)?'':'hidden'}>${I('folder')}<span class="pnm">${hl(p)}</span>${INSUF.includes(p)?`<span class="insuf">${COIN_R}Insufficient credits</span>`:''}${pend===p?`<span class="ck">${I('check')}</span>`:''}</button>`;
    const nR=S.recent.filter(hit).length,nA=all.filter(hit).length;
    list=`<div class="pmenu"><div id="plist" role="listbox"><div class="pgrp" data-g="recent" ${nR?'':'hidden'}><div class="lbl">Recent projects</div>${S.recent.slice(0,3).map(row).join('')}<hr></div>
    <div class="pgrp" data-g="all" ${nA?'':'hidden'}><div class="lbl">All projects</div>${all.map(row).join('')}</div>
    <div class="pnone" ${nR+nA?'hidden':''}>No projects match “<span class="pqv">${esc(S.projQ)}</span>”</div></div>
    </div>`}
-  return `<div class="blk lockable ${locked?'locked':''}"><div class="blk-h">Project <span class="ptw ${S.projTip?'pin':''}"><button class="ptip-i" data-a="projtip" aria-label="About projects" aria-describedby="ptip" aria-expanded="${S.projTip}">${I('info')}</button><span class="ptip" id="ptip" role="tooltip"><span>Organize your AI-generated assets and track credit usage by project.</span><span>Choose any of your existing projects or create new in Cloud Collaboration.</span></span></span><span class="new">New</span></div>
-  <div class="panel" style="padding:10px 12px">${field}${list}</div></div>`;
+  return `<div class="blk lockable ${locked?'locked':''}"><div class="blk-h">Project<span class="ptw ${S.projTip?'pin':''}"><button class="ptip-i" data-a="projtip" aria-label="About projects" aria-describedby="ptip" aria-expanded="${S.projTip}">${INFO12}</button><span class="ptip" id="ptip" role="tooltip"><span>Organize your AI-generated assets and track credit usage by project.</span><span>Choose any of your existing projects or create new in Cloud Collaboration.</span></span></span><span class="new">New</span></div>
+  <div class="panel" style="padding:10px 12px">${field}${err&&!o?'<div class="perr" id="perr" role="alert">Insufficient credits. Select another project to proceed.</div>':''}${list}</div></div>`;
 }
 function seg(key,opts,cur,tipKey){return `<div class="seg" role="group">${opts.map(o=>`<button data-a="set" data-k="${key}" data-v="${o}" class="${String(cur)===o?'on':''} ${o==='Custom'&&cur!=='Custom'?'dim':''}" ${o==='Custom'?'disabled':''}>${o}</button>`).join('')}</div>`}
 function lab(t,tip){return `<label>${t}${tip?` <span data-tip="${esc(tip)}">${I('info')}</span>`:''}</label>`}
@@ -725,8 +748,10 @@ function settingsBlock(){
   const isDef=S.settingsV===1?(S.v1tex==='1K'&&S.v1poly==='500K'):(S.model==='trellis'?(S.preset==='medium'&&!S.height&&S.fid===7.5):(S.hyPoly==='500K'&&!S.height));
   let body='';
   if(S.tab==='materials'){
-    body=`<div class="row">${lab('Strength','Adjusts how much shadows or bright spots are removed.')}<div class="slider" style="width:55%"><input type="range" min="0" max="100" value="${S.matStrength}" data-in="matStrength" aria-label="Strength"><input class="num" value="${S.matStrength}" readonly style="width:40px"></div></div>
-     <div class="row">${lab('Texture resolution <span class="muted" style="font-weight:400">(up to 2K square)</span>')}${seg('matTex',['1K','2K'],S.matTex)}</div>`;
+    // Materials settings, from Figma “Advanced settings new” (Compact, Dark)
+    const sw=(k,t)=>`<div class="row"><label>${t} <span class="tipi">${INFO12}</span></label><button type="button" class="sw ${S[k]?'on':''}" role="switch" aria-checked="${S[k]}" aria-label="${t}" data-a="mattoggle" data-v="${k}"><i></i></button></div>`;
+    body=`<div class="row"><label>Resolution</label>${seg('matRes',['1K','2K','4K'],S.matRes)}</div>
+     ${sw('preserve','Preserve colors')}${sw('tileable','Make tileable')}`;
   } else if(S.settingsV===1){
     body=`<div class="row"><label>Model</label><span>Microsoft TRELLIS.2</span></div>
      <div class="row"><label>Texture resolution</label>${seg('v1tex',['1K','2K','4K'],S.v1tex)}</div>
@@ -744,7 +769,7 @@ function settingsBlock(){
      <div class="row">${lab('Target height','Specifies the target height of the generated asset.')}<input class="num" data-in="height" value="${esc(S.height)}" aria-label="Target height"></div>`;
   }
   return `<div class="blk"><div class="panel"><button class="panel-h" data-a="settings" aria-expanded="${S.settingsOpen}">Settings<span class="chevb">${I(S.settingsOpen?'up':'down')}</span></button>
-   ${S.settingsOpen?`<div class="panel-b lockable ${L&&S.tab==='models'?'locked':''}">${body}${S.tab==='models'?`<button class="reset" data-a="resetset" ${isDef?'disabled':''}>${I('refresh')}Reset to default</button>`:''}</div>`:''}</div></div>`;
+   ${S.settingsOpen?`<div class="panel-b lockable ${(L&&S.tab==='models')||(busy()&&S.genTab==='materials'&&S.tab==='materials')?'locked':''}">${body}${S.tab==='models'?`<button class="reset" data-a="resetset" ${isDef?'disabled':''}>${I('refresh')}Reset to default</button>`:`<button class="reset" data-a="resetmat">${I('refresh')}Reset to default</button>`}</div>`:''}</div></div>`;
 }
 function cta(){
   const mine=S.genTab===S.tab;
@@ -753,7 +778,7 @@ function cta(){
   if(mine&&(S.gen==='queue'||S.gen==='generating')){const off=S.gen==='generating'&&S.progress>85;
     return `<div class="cta"><div class="pill" role="status"><i class="fill" style="width:${S.gen==='queue'?0:S.progress}%"></i><span>Generating</span></div><button class="xbtn" data-a="cancelx" ${off?'disabled':''} data-tip="${off?'Cancellation is no longer available':'Cancel'}" aria-label="Cancel generation">${I('x')}</button></div>`}
   if(mine&&S.gen==='ready') return `<div class="cta"><button class="btn btn-out" data-a="startover" style="width:144px">${I('refresh')}Start over</button></div>`;
-  return `<div class="cta"><button class="btn btn-pri" data-a="generate" ${r?'':'disabled'} style="min-width:126px;padding:0 6px 0 16px">${I('spark')}Generate<span class="cred" title="15 credits for this generation" aria-label="15 credits"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.75999 5.97471C2.75999 4.19951 4.19908 2.76043 5.97428 2.76043M9.18856 5.97471C9.18856 7.74991 7.74948 9.189 5.97428 9.189M6 11C3.23858 11 1 8.76142 1 6C1 3.23858 3.23858 1 6 1C8.76142 1 11 3.23858 11 6C11 8.76142 8.76142 11 6 11Z" fill="none" stroke="currentColor" stroke-linecap="round"/></svg>15</span></button></div>`;
+  return `<div class="cta"><button class="btn btn-pri" data-a="generate" ${r&&!projErr()?'':'disabled'} style="min-width:126px;padding:0 6px 0 16px">${I('spark')}Generate<span class="cred" title="15 credits for this generation" aria-label="15 credits"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.75999 5.97471C2.75999 4.19951 4.19908 2.76043 5.97428 2.76043M9.18856 5.97471C9.18856 7.74991 7.74948 9.189 5.97428 9.189M6 11C3.23858 11 1 8.76142 1 6C1 3.23858 3.23858 1 6 1C8.76142 1 11 3.23858 11 6C11 8.76142 8.76142 11 6 11Z" fill="none" stroke="currentColor" stroke-linecap="round"/></svg>15</span></button></div>`;
 }
 function ctaRaise(){const note=busy()&&S.gen!=='starting'&&S.tab!==S.genTab;return S.dl==='done'&&S.dlToast?96:(note||S.dl==='downloading')?44:0}
 function vGen(){
@@ -836,6 +861,8 @@ const A={
    if(k==='preset'){const p=v.toLowerCase();S.preset=p;Object.assign(S,PRESETS[p])}
    else{S[k]=v==='1.5 M'?'1.5M':v; if(['res','poly','tex'].includes(k)){const m=Object.entries(PRESETS).find(([n,p])=>p.res===S.res&&p.poly===S.poly&&p.tex===S.tex);S.preset=m?m[0]:'custom'}}
    render()},
+ mattoggle:(v)=>{S[v]=!S[v];render()},
+ resetmat:()=>{Object.assign(S,{matRes:'1K',preserve:true,tileable:true});render()},
  resetset:()=>{Object.assign(S,{preset:'medium',...PRESETS.medium,height:'',fid:7.5,hyPoly:'500K',v1tex:'1K',v1poly:'500K'});render()},
  upload:()=>document.getElementById('fileIn').click(),
  delref:()=>{if(S.tab==='models')S.ref=null;else S.matRef=null;render()},
@@ -874,7 +901,7 @@ const A={
  projtip:()=>{S.projTip=!S.projTip;render()},
  cloudcollab:()=>{S.projTip=false;hint('Opens Cloud Collaboration in a new tab to create a project')},
  projopen:()=>{if(S.projOpen)return;S.projOpen=true;S.projQ='';S.focusQ=true;render()},
- projpick:(v)=>{S.project=v;if(v!=='AI Generated Assets'){S.recent=[v].concat(S.recent.filter(p=>p!==v)).slice(0,3)}S.projOpen=false;S.projQ='';render()},
+ projpick:(v)=>{S.project=v;S.projHl=null;if(v!=='AI Generated Assets'){S.recent=[v].concat(S.recent.filter(p=>p!==v)).slice(0,3)}S.projOpen=false;S.projQ='';render()},
 
 };
 dev.addEventListener('click',e=>{
@@ -965,6 +992,9 @@ const FLOWS=[
   ['Search projects',B({ref:R,projOpen:true,projQ:'tower',focusQ:true}),'project-search'],
   ['No matching projects',B({ref:R,projOpen:true,projQ:'museum',focusQ:true}),'project-search'],
   ['Project selected',B({ref:R,project:'Sunshine Residence',recent:['Sunshine Residence','Atrium Hotel Lobby','Lumen Tower']}),'project']]},
+ {n:'Insufficient credit balance per project',d:'Projects without enough credits are flagged and block generation.',s:[
+  ['Dropdown – insufficient credits on hover',B({ref:R,projOpen:true,projHl:'Garden Park'}),'project-insuf-hover'],
+  ['Project with insufficient credits selected',B({ref:R,project:'Garden Park',recent:['Garden Park','Atrium Hotel Lobby','Lumen Tower']}),'project-insuf']]},
  {n:'Preview & viewport controls',d:'Inspect the generated model.',s:[
   ['Preview – Texture',B(READY),'preview'],
   ['Preview – Geometry',B({...READY,preview:'Geometry'}),'preview'],
@@ -1015,6 +1045,8 @@ const N={
  'settings-v1':{t:'Settings – first release',f:[['Model',['We will start with a single model and its name will be exposed - Microsoft TRELLIS.2','The segmented controls (Standard / Advanced) will be added in the future']]]},
  project:{t:'Assign a project',f:[['Assign a project',['Enable users to select a project before generating, ensuring assets are automatically organized in Cloud Collaboration and credits are charged to the correct project budget.','The Project field is a searchable dropdown: type directly into the field (placeholder “Search project”) and matching options filter as you type.','A project is selected by clicking an option or pressing Enter (first match); there are no Apply / Cancel buttons.','Recent projects shows up to 3 projects, most recent first. The default (AI Generated Assets) is not listed there.','Projects cannot be created from the generator.']]],b:['Click or tab into the Project field and start typing.','↓ moves into the list, ↑/↓ move between options, Esc closes without changing the project.']},
  'project-tip':{t:'Project tooltip',f:[['Tooltip / Project',['Organize your AI-generated assets and track credit usage by project.','Choose any of your existing projects or create new in Cloud Collaboration.','The tooltip has no Create project link.']]],b:['Hover or focus the info icon; the tooltip stays open while the pointer is over it. Click the icon to pin it.']},
+ 'project-insuf-hover':{t:'Insufficient credits on hover',f:[['Insufficient credit balance per project',['Highlight projects with insufficient credit balance on hover','Display an error message when a project with insufficient credits is selected']]],b:['Hovering (or keyboard-focusing) a project without enough credits shows “Insufficient credits” in red at the end of its row.','The project can still be picked; the error appears once it is selected.']},
+ 'project-insuf':{t:'Insufficient credits – project selected',f:[['Insufficient credit balance per project',['Highlight projects with insufficient credit balance on hover','Display an error message when a project with insufficient credits is selected']]],b:['The Project field gets a red outline and “Insufficient credits. Select another project to proceed.” shows below it.','Generate stays disabled until another project is selected.']},
  'project-search':{t:'Search projects',f:[['Assign a project',['Enable users to select a project before generating, ensuring assets are automatically organized in Cloud Collaboration and credits are charged to the correct project budget.','The Project field is a searchable dropdown: type directly into the field (placeholder “Search project”) and matching options filter as you type.','A project is selected by clicking an option or pressing Enter (first match); there are no Apply / Cancel buttons.','Recent projects shows up to 3 projects, most recent first. The default (AI Generated Assets) is not listed there.','Projects cannot be created from the generator.']]],b:['Matching letters are highlighted in the suggestions.','Enter selects the first match; “No projects match …” shows when nothing fits.']},
  preview:{t:'Preview options',f:[['AI Models',['Preview options']]],b:['Switch Texture / Geometry / Wireframe from the Preview menu.']},
  viewport:{t:'Viewport controls',f:[['Viewport controls',['Tooltips appear when hovering over the icon buttons below the Rate icon - Viewport controls and Reset viewport.','Clicking the Viewport controls icon opens a popover displaying details about the viewport controls.','The Viewport controls and Reset viewport icons are available in both the AI Models and AI Materials tabs']]]},
@@ -1046,7 +1078,8 @@ function screenKey(){
   if(S.dl==='downloading')return 'downloading';
   if(S.dl==='done')return 'downloaded';
   if(S.projTip)return 'project-tip';
-  if(S.projOpen)return S.projQ?'project-search':'project';
+  if(S.projOpen)return S.projHl?'project-insuf-hover':S.projQ?'project-search':'project';
+  if(projErr()&&!busy()&&S.gen!=='ready')return 'project-insuf';
   if(S.gen==='starting')return 'gen-start';
   if(S.gen==='generating'&&S.progress>85)return 'cancel-off';
   if(busy())return 'gen-run';
